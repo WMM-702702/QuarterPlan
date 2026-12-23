@@ -1,4 +1,4 @@
-"""Run the repository's worked example without installing a notebook server."""
+"""Run the published notebooks without installing a notebook server."""
 
 import argparse
 import json
@@ -8,17 +8,30 @@ from difflib import unified_diff
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOK = ROOT / "notebooks" / "three-units.ipynb"
+BOOKS = sorted((ROOT / "notebooks").glob("[0-9][0-9]-*.ipynb"))
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare with the published output")
+    parser.add_argument("--all", action="store_true", help="run every numbered notebook")
+    parser.add_argument("--book", type=int, default=2, help="number of the notebook to run")
     args = parser.parse_args()
-    notebook = json.loads(BOOK.read_text(encoding="utf-8"))
+    selected = BOOKS if args.all else [p for p in BOOKS if p.name.startswith(f"{args.book:02d}-")]
+    if not selected or (args.all and len(selected) < 4):
+        parser.error("Missing numbered notebook(s)")
+    for path in selected:
+        print(path.name, flush=True)
+        if replay(path, args.check):
+            return 1
+    return 0
+
+
+def replay(path: Path, check: bool) -> int:
+    notebook = json.loads(path.read_text(encoding="utf-8"))
     cells = [cell for cell in notebook["cells"] if cell["cell_type"] == "code"]
     if not cells:
-        parser.error("No code in three-units.ipynb")
+        raise ValueError(f"No code in {path.name}")
 
     # One interpreter preserves the state shared by successive cells.
     result = subprocess.run(
@@ -30,7 +43,7 @@ def main() -> int:
         stdout=subprocess.PIPE,
     )
     sys.stdout.write(result.stdout)
-    if result.returncode or not args.check:
+    if result.returncode or not check:
         return result.returncode
 
     saved = "".join("".join(out["text"]) for cell in cells for out in cell["outputs"])

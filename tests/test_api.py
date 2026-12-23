@@ -17,6 +17,22 @@ def post(data):
     return asyncio.run(request("POST", "/api/solve", json=data))
 
 
+def test_funding_api():
+    data = {
+        "cash": 0,
+        "reserve": 0,
+        "limit": 10000,
+        "net": [-9500, 0, 0, 10000, 0, 0],
+        "due": [0] * 4,
+    }
+    r = asyncio.run(request("POST", "/api/funding", json=data))
+    assert r.status_code == 200
+    assert r.json()["loan"]["cost"] == 500
+    assert r.json()["loan"]["gap"] == 0
+    data["limit"] = 200001
+    assert asyncio.run(request("POST", "/api/funding", json=data)).status_code == 422
+
+
 def test_hindsight_accepts_only_observed_actions_and_preserves_all_inputs():
     plan = {"scenario": example("repayment").model_dump()}
     failed = asyncio.run(request("POST", "/api/review", json=plan))

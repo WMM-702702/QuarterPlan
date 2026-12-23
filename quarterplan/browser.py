@@ -4,6 +4,7 @@ import json
 
 from pydantic import ValidationError
 
+from .funding import Funding, funding
 from .hindsight import review
 from .optimizer import SolveError
 from .protection import protect
@@ -16,7 +17,9 @@ def handle(command: str, payload: str, progress=None) -> str:
     try:
         if len(payload.encode("utf-8")) > 65_536:
             raise ValueError("方案文件需小于 64 KB")
-        if command == "protect":
+        if command == "funding":
+            value = funding(Funding.model_validate_json(payload))
+        elif command == "protect":
             value = protect(ProtectionRequest.model_validate_json(payload), budget=None)
         elif command == "review":
             value = review(Request.model_validate_json(payload), budget=None, progress=progress)

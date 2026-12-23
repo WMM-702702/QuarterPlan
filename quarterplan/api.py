@@ -15,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import __version__
 from .catalog import EXAMPLES, example
+from .funding import Funding, funding
 from .hindsight import review
 from .optimizer import SolveError
 from .protection import protect
@@ -139,6 +140,12 @@ def hindsight(req: Request):
 def window(req: WindowRequest):
     with solver_slot():
         return inspect_window(req)
+
+
+@app.post("/api/funding")
+def finance(req: Funding):
+    with solver_slot():
+        return funding(req)
 
 
 if public.is_dir():

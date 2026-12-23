@@ -1,0 +1,56 @@
+<svg aria-labelledby="title desc" font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 484" width="1080" height="484" role="img">
+  <title id="title">同样按八成订单做准备，现金保护还是保守滚动？</title>
+  <desc id="desc">每种市场各 600 组模拟订单。左侧统计所有订单，右侧只比较两种方法都能按时付款的订单。</desc>
+  <rect x="0" y="0" width="1080.00" height="484" fill="#ffffff" />
+  <rect x="34" y="30" width="5.00" height="26" fill="#007b63" />
+  <text font-size="26" text-anchor="start" font-weight="700" x="54" y="52" fill="#162d3e">同样按八成订单做准备，现金保护还是保守滚动？</text>
+  <text font-size="17" text-anchor="start" font-weight="400" x="54" y="84" fill="#51687b">每种市场各 600 组模拟订单。左侧统计所有订单，右侧只比较两种方法都能按时付款的订单。</text>
+  <rect x="34" y="108" width="1012.00" height="1" fill="#dfe7eb" />
+  <rect x="214" y="133" width="20.00" height="10" fill="#436ab0" />
+  <text font-size="17" text-anchor="start" font-weight="400" x="242" y="145" fill="#436ab0">保守滚动</text>
+  <rect x="342" y="133" width="20.00" height="10" fill="#007b63" />
+  <text font-size="17" text-anchor="start" font-weight="400" x="370" y="145" fill="#007b63">现金保护</text>
+  <text font-size="17" text-anchor="start" font-weight="400" x="39" y="145" fill="#51687b">出现缺口的组数</text>
+  <text font-size="17" text-anchor="end" font-weight="400" x="761" y="145" fill="#51687b">共同可付款</text>
+  <text font-size="17" text-anchor="end" font-weight="400" x="1040" y="145" fill="#51687b">利润差中位数（保护 − 保守）</text>
+  <text font-size="19" text-anchor="start" font-weight="600" x="39" y="199" fill="#162d3e">四季日常</text>
+  <rect x="170" y="175" width="390.00" height="12" fill="#eff3f5" />
+  <rect x="170" y="175" width="0.00" height="12" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="613" y="187" fill="#436ab0">0</text>
+  <rect x="170" y="199" width="390.00" height="12" fill="#eff3f5" />
+  <rect x="170" y="199" width="0.00" height="12" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="613" y="211" fill="#007b63">0</text>
+  <text font-size="19" text-anchor="end" font-weight="400" x="761" y="199" fill="#162d3e">600 组</text>
+  <text font-size="22" text-anchor="end" font-weight="600" x="1040" y="200" fill="#007b63">+4,225.5 元</text>
+  <rect x="34" y="229" width="1012.00" height="1" fill="#dfe7eb" />
+  <text font-size="19" text-anchor="start" font-weight="600" x="39" y="273" fill="#162d3e">四季下滑</text>
+  <rect x="170" y="249" width="390.00" height="12" fill="#eff3f5" />
+  <rect x="170" y="249" width="223.60" height="12" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="613" y="261" fill="#436ab0">344</text>
+  <rect x="170" y="273" width="390.00" height="12" fill="#eff3f5" />
+  <rect x="170" y="273" width="282.10" height="12" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="613" y="285" fill="#007b63">434</text>
+  <text font-size="19" text-anchor="end" font-weight="400" x="761" y="273" fill="#162d3e">165 组</text>
+  <text font-size="22" text-anchor="end" font-weight="600" x="1040" y="274" fill="#007b63">+4,949 元</text>
+  <rect x="34" y="303" width="1012.00" height="1" fill="#dfe7eb" />
+  <text font-size="19" text-anchor="start" font-weight="600" x="39" y="347" fill="#162d3e">六季日常</text>
+  <rect x="170" y="323" width="390.00" height="12" fill="#eff3f5" />
+  <rect x="170" y="323" width="0.00" height="12" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="613" y="335" fill="#436ab0">0</text>
+  <rect x="170" y="347" width="390.00" height="12" fill="#eff3f5" />
+  <rect x="170" y="347" width="0.00" height="12" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="613" y="359" fill="#007b63">0</text>
+  <text font-size="19" text-anchor="end" font-weight="400" x="761" y="347" fill="#162d3e">600 组</text>
+  <text font-size="22" text-anchor="end" font-weight="600" x="1040" y="348" fill="#007b63">+23,379 元</text>
+  <rect x="34" y="377" width="1012.00" height="1" fill="#dfe7eb" />
+  <text font-size="19" text-anchor="start" font-weight="600" x="39" y="421" fill="#162d3e">六季下滑</text>
+  <rect x="170" y="397" width="390.00" height="12" fill="#eff3f5" />
+  <rect x="170" y="397" width="150.80" height="12" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="613" y="409" fill="#436ab0">232</text>
+  <rect x="170" y="421" width="390.00" height="12" fill="#eff3f5" />
+  <rect x="170" y="421" width="195.00" height="12" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="613" y="433" fill="#007b63">300</text>
+  <text font-size="19" text-anchor="end" font-weight="400" x="761" y="421" fill="#162d3e">299 组</text>
+  <text font-size="22" text-anchor="end" font-weight="600" x="1040" y="422" fill="#bc4826">−1,863 元</text>
+  <text font-size="16" text-anchor="start" font-weight="400" x="38" y="464" fill="#51687b">日常：每季订单为预测的 85% 至 115%。下滑：其中相邻两季降到 60% 至 80%。</text>
+</svg>

@@ -2,6 +2,8 @@
 
 [回到首页](../README.md) · [数学模型](model.md) · [复现实验](experiments.md) · [从源码运行](#build)
 
+[打开网页版](https://wmm-702702.github.io/QuarterPlan/) · [Windows x64 免安装包](https://github.com/WMM-702702/QuarterPlan/releases/latest/download/QuarterPlan-Windows-x64.zip) · [五份练习方案](https://github.com/WMM-702702/QuarterPlan/releases/latest/download/QuarterPlan-Examples.zip) · [资金周转练习](#funding)
+
 ## 选一种入口
 
 | 手上有什么 | 怎么打开 | 计算在哪里进行 |
@@ -50,6 +52,21 @@ Windows 版通常打开 `http://127.0.0.1:8766/`。端口已被占用时，以�
 ![四季经营结束后，查看决定和最后仍能改变结果的季度](assets/seasons-end.webp)
 
 </details>
+
+<a id="funding"></a>
+## 资金周转：什么时候借钱，什么时候提前收货款？
+
+打开[资金周转](https://wmm-702702.github.io/QuarterPlan/#funding)。这三道题单独结算，不会修改经营总览里的工厂。点「调整收支」可替换期初余额、最低留款、借款上限、六季经营净收支和四笔到期货款。经营净收支填当季经营收入减支出，不要把表里单列的货款再加一次。
+
+![第一季借 4 万元并提前收 2 万元货款，比较四种方案](assets/funding.webp)
+
+| 练习 | 先想一想 | 对账结果 |
+| :--- | :--- | :--- |
+| 首季备货 | Q1 要支出 62,000 元，账上有 10,000 元，季末还要留 5,000 元。能借 40,000 元，够吗？ | 借款扣息后到账 38,000 元，仍差 19,000 元。把 Q2 的 20,000 元货款提前收回，另付 600 元，Q1 末剩 5,400 元。总费用 2,600 元。 |
+| 先还后收 | Q1 的贷款在 Q4 归还，客户 Q5 才付款。何时提前收更省？ | Q1 借 20,000 元，到 Q4 再把 Q5 的 19,000 元货款提前收回。利息 1,000 元，贴现费 570 元。 |
+| 末季缺口 | Q6 要付 46,000 元，提前收钱能解决吗？ | 最好的组合仍需多准备 7,060 元。Q2、Q6 末都只有 −4,060 元，低于要求的 3,000 元。 |
+
+选中方案看每季流水。「借款到账」和「提前到账」已扣费，归还本金记为负数。点「导出流水」可在 Excel 中核对四个方案共 24 行记录。[规则来源和计算公式](model.md#funding)
 
 <a id="excel"></a>
 ## 把 Excel 里的计划拿来对比
@@ -119,7 +136,7 @@ Windows 版通常打开 `http://127.0.0.1:8766/`。端口已被占用时，以�
 
 ![在 99% 的现款订单下，重排的方案少赚 74 元](assets/last-order.webp)
 
-[逐步运行同一算例](../notebooks/three-units.ipynb) · [看 229 元的计算](model.md#hindsight)
+[逐步运行同一算例](../notebooks/02-rolling-horizon.ipynb) · [看 229 元的计算](model.md#hindsight)
 
 安装好[项目依赖](#build)后，在仓库根目录运行 `python -X utf8 tools/replay_notebook.py` 即可查看计算过程，无需安装 Jupyter。加上 `--check` 会核对笔记中保存的输出。想试自己的假设，可以修改笔记最后一段代码里的 `probability`，再运行一次，比较两份固定计划的平均利润。
 

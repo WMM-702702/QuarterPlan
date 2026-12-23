@@ -65,6 +65,16 @@ def offline_restart(browser, url):
         page.get_by_role("button", name=f"提交 Q{quarter} 方案").click()
     page.get_by_role("button", name="查看四季结果").click()
     inspect_season_image(page, "PR-0001")
+    page.goto(url + "#funding")
+    expect(page.locator(".fund-notes")).to_contain_text("5,400")
+    assert page.evaluate("document.body.scrollWidth<=innerWidth")
+    page.get_by_role("button", name="调整收支").click()
+    page.get_by_label("期初余额").fill("100000")
+    page.get_by_role("button", name="比较四种方案").click()
+    expect(page.locator(".fund-notes")).to_contain_text("38,000", timeout=60000)
+    with page.expect_download() as download:
+        page.get_by_role("button", name="导出流水").click()
+    assert len(download.value.path().read_text(encoding="utf-8-sig").splitlines()) == 25
     page.get_by_role("button", name="返回经营总览").click()
     page.locator("input[type=file]").first.set_input_files(
         Path(__file__).resolve().parents[1] / "web/public/QuarterPlan-factory.xlsx"

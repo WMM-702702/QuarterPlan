@@ -96,6 +96,7 @@ export type Page =
   | "cash"
   | "compare"
   | "practice"
+  | "funding"
   | "stress"
   | "protect"
   | "experiment"

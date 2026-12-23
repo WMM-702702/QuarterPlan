@@ -6,6 +6,8 @@
 
 在仓库根目录使用 Python 3.12，安装 `python -m pip install -r requirements.txt`。示例、订单比例和工厂参数都是自拟的，金额按元、数量按件、产能按工时记录。
 
+前三张实验图由[绘图程序](../experiments/figures.py)读取同一份统计结果生成。运行 `python -m experiments.figures --check` 可核对图和数据，去掉 `--check` 则重新生成。也可以[逐段运行四份 Python 算例](../notebooks/README.md)。
+
 | 想检查什么 | 命令 | 预期看到什么 |
 | :--- | :--- | :--- |
 | 调换 7 件订单能否补上 1,000 元 | `python -m quarterplan --example repayment` | 最高可行利润 7,190 元，季末余 50 元 |
@@ -42,6 +44,8 @@ python -m experiments.report --root trial --study model --instances 1
 
 <a id="orders"></a>
 ## 1. 订单变动时，先比较能不能付得起
+
+![两种策略在四类市场下的资金缺口和利润差中位数](assets/strategy-risk.svg)
 
 [订单及结算记录](../experiments/holdout.csv) · [生成代码](../experiments/holdout.py) · [独立结算](../quarterplan/ledger.py)
 
@@ -81,6 +85,8 @@ python -m experiments.report --root trial --study model --instances 1
 
 <a id="windows"></a>
 ## 2. 多看一季，风险一定更小吗？
+
+![六季工厂不同规划长度的缺口组数与相对三季的利润](assets/planning-window.svg)
 
 [补充的规划长度](../experiments/lookahead.csv) · [逐条重算](../experiments/lookahead.py) · [统计实现](../quarterplan/research.py)
 
@@ -151,7 +157,7 @@ python -m experiments.verify_stock --source experiments/stock.csv --out trial/st
 
 在六季连续下滑的 600 组订单里，现金保护把订单下限从 80% 改为 85%，有缺口的从 **300 组变为 245 组**。逐一配对后，两档都付清 300 组、两档都缺钱 245 组、改后能付清 55 组、改后才缺钱 0 组。继续改成 90%，有缺口的又升到 384 组。
 
-在「实验记录 → 订单下限」查看 [80% 与 85% 的比较](http://127.0.0.1:8765/#experiment/floors/factory/slump/85/protected/paired)。默认取付款结果不同的第一组 `FS-0021`。两版都在决定后遇到相同的订单下滑。下面只列第三季，把每一笔现金变化都按收款为正、付款为负记录。
+在「实验记录 → 订单下限」查看 [80% 与 85% 的比较](https://wmm-702702.github.io/QuarterPlan/#experiment/floors/factory/slump/85/protected/paired)。默认取付款结果不同的第一组 `FS-0021`。两版都在决定后遇到相同的订单下滑。下面只列第三季，把每一笔现金变化都按收款为正、付款为负记录。
 
 | Q3 现金变化（元） | 80% | 85% | 85% 减 80% |
 | :--- | ---: | ---: | ---: |
@@ -219,7 +225,7 @@ python -m experiments.report --study review --json
 <a id="ties"></a>
 ## 5. 都是最优方案，实际能差多少？
 
-[双方的原始决定](../experiments/tie-actions.json) · [固定当季、重算后续](../experiments/ties.py) · [已核对的网页案例](../web/data/ties.json) · [打开本机对照](http://127.0.0.1:8765/#experiment/tutorial/ties/2048)
+[双方的原始决定](../experiments/tie-actions.json) · [固定当季、重算后续](../experiments/ties.py) · [已核对的网页案例](../web/data/ties.json) · [打开在线对照](https://wmm-702702.github.io/QuarterPlan/#experiment/tutorial/ties/2048)
 
 第 `2048` 组，第一季结束时现金 4,432 元，下季到账 62,040 元，三款产品分别剩 34、166、19 件。先不看实际订单，两套滚动方案的第二季决定是：
 
@@ -252,7 +258,9 @@ python -m pytest tests/test_ties.py
 <a id="formulation"></a>
 ## 6. 少搜了很多方案，为什么还慢了？
 
-[原始记录](../experiments/formulation.csv) · [生成工厂](../experiments/factories.py) · [计时与求解](../experiments/formulation.py) · [两种写法为什么等价](model.md#prefix) · [在工作台比较](http://127.0.0.1:8765/#experiment/model)
+![四种规模下的求解用时与搜索节点中位数](assets/solve-cost.svg)
+
+[原始记录](../experiments/formulation.csv) · [生成工厂](../experiments/factories.py) · [计时与求解](../experiments/formulation.py) · [两种写法为什么等价](model.md#prefix) · [在工作台比较](https://wmm-702702.github.io/QuarterPlan/#experiment/model)
 
 以 4 款产品、8 个季度为例。原写法允许计算中的“半次开工”承担过多销量。改写后，再限制每一批货截至各季度最多能卖几件。允许数量取小数时，最高利润更接近整数方案能实现的水平。这种改动有机会让求解器更早放弃不划算的选择，但每次计算也多了一批限制。
 
@@ -279,7 +287,7 @@ python -m pytest tests/test_ties.py
 <a id="pilot"></a>
 ## 7. 两边都说最优，却相差一元
 
-[24 行生产与接单决定](../experiments/witnesses/f38-246.csv) · [逐条代入的程序](../experiments/counterexample.py) · [查看这家工厂](http://127.0.0.1:8765/#experiment/model/F38-246)
+[24 行生产与接单决定](../experiments/witnesses/f38-246.csv) · [逐条代入的程序](../experiments/counterexample.py) · [查看这家工厂](https://wmm-702702.github.io/QuarterPlan/#experiment/model/F38-246)
 
 `F38-246` 有 3 款产品、8 个季度。原写法报告 101,323 元，改写报告 101,322 元，二者都返回“已最优”。要分辨哪一个上限站不住，只需一份可核对的计划。
 

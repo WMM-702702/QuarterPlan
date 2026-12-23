@@ -1,0 +1,16 @@
+QuarterPlan · 训练用例
+
+网站：https://wmm-702702.github.io/QuarterPlan/
+Windows 用户也可以解压 QuarterPlan-Windows-x64.zip，双击 Start QuarterPlan.cmd。
+
+在「经营总览 → 导入导出 → 导入方案或练习表」中选一个文件，每次只打开一份。
+
+01-repayment.json  100 件手环，现款单和赊销单各接多少？最优方案还本后只剩 50 元。
+02-peak.json       四季度经营。比较只看本季与提前备货的结果。
+03-factory.json    六季度工厂。三季滚动比单季多赚 21,094 元，Q2 付完生产款只剩 1 元。
+04-q2-air.json     将 137 件 Air 推迟到 Q2 生产，打开「我的方案」查看资金缺口。
+05-FS-0021.json    连续两季订单下滑。比较现金保护和保守滚动在 Q3 的季末余额。
+QuarterPlan-factory.xlsx  在 Excel 里改 D10:F27 的生产和接单数量，再导回网页。
+
+「资金周转」的三组题在侧栏里单独打开，调整收支后可以导出四种方案的逐季流水。
+所有题目均为项目自拟练习。本项目与赛事主办方无隶属关系。

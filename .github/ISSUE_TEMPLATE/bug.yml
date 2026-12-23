@@ -1,0 +1,26 @@
+name: 网页、安装或导入问题
+description: 反馈启动、离线使用、文件读取或界面显示问题。计算差异请选择案例模板。
+title: "[使用问题] "
+body:
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 在哪里遇到问题？
+      options:
+        - 浏览器在线版或离线版
+        - Windows 便携版
+        - Python 或自行部署
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 软件版本、系统及浏览器
+      placeholder: "例如 v0.2.0 / Windows 11 / Edge"
+  - type: textarea
+    id: steps
+    attributes:
+      label: 从哪个案例开始，做了什么，预期和实际结果分别是什么？
+      description: 请用自拟数据。请勿附带账号、真实队伍信息、未公开赛题或含私人目录的完整日志。
+    validations:
+      required: true

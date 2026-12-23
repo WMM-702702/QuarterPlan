@@ -89,8 +89,23 @@ def check(zip_path: Path):
                 with client.open(request, timeout=15) as response:
                     result = json.load(response)["rolling"]["summary"]
                     assert (result["profit"], result["gap"]) == (7190, 0)
+                case = {
+                    "cash": 10000,
+                    "reserve": 5000,
+                    "limit": 40000,
+                    "net": [-62000, 15000, 18000, 16000, 20000, -5000],
+                    "due": [20000, 12000, 25000, 15000],
+                }
+                request = urllib.request.Request(
+                    url + "api/funding",
+                    json.dumps(case).encode(),
+                    {"Content-Type": "application/json"},
+                )
+                with client.open(request, timeout=15) as response:
+                    combo = json.load(response)["both"]
+                    assert (combo["cost"], combo["gap"], combo["closing"]) == (2600, 0, 81400)
                 print(
-                    f"QuarterPlan {expected}: embedded Python, UI workbook and repayment solve passed"
+                    f"QuarterPlan {expected}: embedded Python, workbook, repayment and funding passed"
                 )
             finally:
                 if process.poll() is None:

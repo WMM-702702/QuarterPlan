@@ -1,0 +1,1232 @@
+[
+  {
+    "name": "首季备货",
+    "question": "Q1 要留足 5,000 元。借款额度不够，哪几笔货款值得提前收？",
+    "case": {
+      "cash": 10000,
+      "reserve": 5000,
+      "limit": 40000,
+      "net": [
+        -62000,
+        15000,
+        18000,
+        16000,
+        20000,
+        -5000
+      ],
+      "due": [
+        20000,
+        12000,
+        25000,
+        15000
+      ]
+    },
+    "plans": {
+      "none": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 10000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -62000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -52000
+          },
+          {
+            "q": 2,
+            "opening": -52000,
+            "collected": 20000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 15000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -17000
+          },
+          {
+            "q": 3,
+            "opening": -17000,
+            "collected": 12000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 18000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 13000
+          },
+          {
+            "q": 4,
+            "opening": 13000,
+            "collected": 25000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 16000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 54000
+          },
+          {
+            "q": 5,
+            "opening": 54000,
+            "collected": 15000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 20000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 89000
+          },
+          {
+            "q": 6,
+            "opening": 89000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -5000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 84000
+          }
+        ],
+        "gap": 57000,
+        "low": 1,
+        "cost": 0,
+        "closing": 84000
+      },
+      "loan": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 10000,
+            "collected": 0,
+            "borrowed": 40000,
+            "interest": 2000,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -62000,
+            "principal": 0,
+            "debt": 40000,
+            "closing": -14000
+          },
+          {
+            "q": 2,
+            "opening": -14000,
+            "collected": 20000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 15000,
+            "principal": 0,
+            "debt": 40000,
+            "closing": 21000
+          },
+          {
+            "q": 3,
+            "opening": 21000,
+            "collected": 12000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 18000,
+            "principal": 0,
+            "debt": 40000,
+            "closing": 51000
+          },
+          {
+            "q": 4,
+            "opening": 51000,
+            "collected": 25000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 16000,
+            "principal": 40000,
+            "debt": 0,
+            "closing": 52000
+          },
+          {
+            "q": 5,
+            "opening": 52000,
+            "collected": 15000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 20000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 87000
+          },
+          {
+            "q": 6,
+            "opening": 87000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -5000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 82000
+          }
+        ],
+        "gap": 19000,
+        "low": 1,
+        "cost": 2000,
+        "closing": 82000
+      },
+      "discount": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 10000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 61000,
+            "fee": 3720,
+            "bills": [
+              {
+                "due": 2,
+                "face": 20000,
+                "fee": 600
+              },
+              {
+                "due": 3,
+                "face": 12000,
+                "fee": 720
+              },
+              {
+                "due": 4,
+                "face": 25000,
+                "fee": 2000
+              },
+              {
+                "due": 5,
+                "face": 4000,
+                "fee": 400
+              }
+            ],
+            "net": -62000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 5280
+          },
+          {
+            "q": 2,
+            "opening": 5280,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 15000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 20280
+          },
+          {
+            "q": 3,
+            "opening": 20280,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 18000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 38280
+          },
+          {
+            "q": 4,
+            "opening": 38280,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 16000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 54280
+          },
+          {
+            "q": 5,
+            "opening": 54280,
+            "collected": 11000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 20000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 85280
+          },
+          {
+            "q": 6,
+            "opening": 85280,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -5000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 80280
+          }
+        ],
+        "gap": 0,
+        "low": 1,
+        "cost": 3720,
+        "closing": 80280
+      },
+      "both": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 10000,
+            "collected": 0,
+            "borrowed": 40000,
+            "interest": 2000,
+            "face": 20000,
+            "fee": 600,
+            "bills": [
+              {
+                "due": 2,
+                "face": 20000,
+                "fee": 600
+              }
+            ],
+            "net": -62000,
+            "principal": 0,
+            "debt": 40000,
+            "closing": 5400
+          },
+          {
+            "q": 2,
+            "opening": 5400,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 15000,
+            "principal": 0,
+            "debt": 40000,
+            "closing": 20400
+          },
+          {
+            "q": 3,
+            "opening": 20400,
+            "collected": 12000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 18000,
+            "principal": 0,
+            "debt": 40000,
+            "closing": 50400
+          },
+          {
+            "q": 4,
+            "opening": 50400,
+            "collected": 25000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 16000,
+            "principal": 40000,
+            "debt": 0,
+            "closing": 51400
+          },
+          {
+            "q": 5,
+            "opening": 51400,
+            "collected": 15000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 20000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 86400
+          },
+          {
+            "q": 6,
+            "opening": 86400,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -5000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 81400
+          }
+        ],
+        "gap": 0,
+        "low": 1,
+        "cost": 2600,
+        "closing": 81400
+      }
+    }
+  },
+  {
+    "name": "先还后收",
+    "question": "Q1 借的钱在 Q4 还，货款到 Q5 才收。利率低的方案能撑到回款吗？",
+    "case": {
+      "cash": 6000,
+      "reserve": 2000,
+      "limit": 50000,
+      "net": [
+        -23000,
+        4000,
+        2000,
+        -4000,
+        12000,
+        1000
+      ],
+      "due": [
+        0,
+        0,
+        0,
+        30000
+      ]
+    },
+    "plans": {
+      "none": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 6000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -23000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -17000
+          },
+          {
+            "q": 2,
+            "opening": -17000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 4000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -13000
+          },
+          {
+            "q": 3,
+            "opening": -13000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 2000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -11000
+          },
+          {
+            "q": 4,
+            "opening": -11000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -4000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -15000
+          },
+          {
+            "q": 5,
+            "opening": -15000,
+            "collected": 30000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 12000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 27000
+          },
+          {
+            "q": 6,
+            "opening": 27000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 1000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 28000
+          }
+        ],
+        "gap": 19000,
+        "low": 1,
+        "cost": 0,
+        "closing": 28000
+      },
+      "loan": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 6000,
+            "collected": 0,
+            "borrowed": 20000,
+            "interest": 1000,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -23000,
+            "principal": 0,
+            "debt": 20000,
+            "closing": 2000
+          },
+          {
+            "q": 2,
+            "opening": 2000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 4000,
+            "principal": 0,
+            "debt": 20000,
+            "closing": 6000
+          },
+          {
+            "q": 3,
+            "opening": 6000,
+            "collected": 0,
+            "borrowed": 19000,
+            "interest": 950,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 2000,
+            "principal": 0,
+            "debt": 39000,
+            "closing": 26050
+          },
+          {
+            "q": 4,
+            "opening": 26050,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -4000,
+            "principal": 20000,
+            "debt": 19000,
+            "closing": 2050
+          },
+          {
+            "q": 5,
+            "opening": 2050,
+            "collected": 30000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 12000,
+            "principal": 0,
+            "debt": 19000,
+            "closing": 44050
+          },
+          {
+            "q": 6,
+            "opening": 44050,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 1000,
+            "principal": 19000,
+            "debt": 0,
+            "closing": 26050
+          }
+        ],
+        "gap": 0,
+        "low": 1,
+        "cost": 1950,
+        "closing": 26050
+      },
+      "discount": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 6000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 22000,
+            "fee": 2200,
+            "bills": [
+              {
+                "due": 5,
+                "face": 22000,
+                "fee": 2200
+              }
+            ],
+            "net": -23000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 2800
+          },
+          {
+            "q": 2,
+            "opening": 2800,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 4000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 6800
+          },
+          {
+            "q": 3,
+            "opening": 6800,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 2000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 8800
+          },
+          {
+            "q": 4,
+            "opening": 8800,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -4000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 4800
+          },
+          {
+            "q": 5,
+            "opening": 4800,
+            "collected": 8000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 12000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 24800
+          },
+          {
+            "q": 6,
+            "opening": 24800,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 1000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 25800
+          }
+        ],
+        "gap": 0,
+        "low": 1,
+        "cost": 2200,
+        "closing": 25800
+      },
+      "both": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 6000,
+            "collected": 0,
+            "borrowed": 20000,
+            "interest": 1000,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -23000,
+            "principal": 0,
+            "debt": 20000,
+            "closing": 2000
+          },
+          {
+            "q": 2,
+            "opening": 2000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 4000,
+            "principal": 0,
+            "debt": 20000,
+            "closing": 6000
+          },
+          {
+            "q": 3,
+            "opening": 6000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 2000,
+            "principal": 0,
+            "debt": 20000,
+            "closing": 8000
+          },
+          {
+            "q": 4,
+            "opening": 8000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 19000,
+            "fee": 570,
+            "bills": [
+              {
+                "due": 5,
+                "face": 19000,
+                "fee": 570
+              }
+            ],
+            "net": -4000,
+            "principal": 20000,
+            "debt": 0,
+            "closing": 2430
+          },
+          {
+            "q": 5,
+            "opening": 2430,
+            "collected": 11000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 12000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 25430
+          },
+          {
+            "q": 6,
+            "opening": 25430,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 1000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 26430
+          }
+        ],
+        "gap": 0,
+        "low": 1,
+        "cost": 1570,
+        "closing": 26430
+      }
+    }
+  },
+  {
+    "name": "末季缺口",
+    "question": "最后一季有大笔支出。提前拿到货款，能不能补上期末的缺口？",
+    "case": {
+      "cash": 18000,
+      "reserve": 3000,
+      "limit": 60000,
+      "net": [
+        -18000,
+        -11000,
+        7000,
+        6000,
+        9000,
+        -46000
+      ],
+      "due": [
+        5000,
+        3000,
+        8000,
+        15000
+      ]
+    },
+    "plans": {
+      "none": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 18000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -18000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 0
+          },
+          {
+            "q": 2,
+            "opening": 0,
+            "collected": 5000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -11000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -6000
+          },
+          {
+            "q": 3,
+            "opening": -6000,
+            "collected": 3000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 7000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 4000
+          },
+          {
+            "q": 4,
+            "opening": 4000,
+            "collected": 8000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 6000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 18000
+          },
+          {
+            "q": 5,
+            "opening": 18000,
+            "collected": 15000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 9000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 42000
+          },
+          {
+            "q": 6,
+            "opening": 42000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -46000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -4000
+          }
+        ],
+        "gap": 9000,
+        "low": 2,
+        "cost": 0,
+        "closing": -4000
+      },
+      "loan": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 18000,
+            "collected": 0,
+            "borrowed": 2000,
+            "interest": 100,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -18000,
+            "principal": 0,
+            "debt": 2000,
+            "closing": 1900
+          },
+          {
+            "q": 2,
+            "opening": 1900,
+            "collected": 5000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -11000,
+            "principal": 0,
+            "debt": 2000,
+            "closing": -4100
+          },
+          {
+            "q": 3,
+            "opening": -4100,
+            "collected": 3000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 7000,
+            "principal": 0,
+            "debt": 2000,
+            "closing": 5900
+          },
+          {
+            "q": 4,
+            "opening": 5900,
+            "collected": 8000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 6000,
+            "principal": 2000,
+            "debt": 0,
+            "closing": 17900
+          },
+          {
+            "q": 5,
+            "opening": 17900,
+            "collected": 15000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 9000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 41900
+          },
+          {
+            "q": 6,
+            "opening": 41900,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -46000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -4100
+          }
+        ],
+        "gap": 7100,
+        "low": 2,
+        "cost": 100,
+        "closing": -4100
+      },
+      "discount": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 18000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -18000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 0
+          },
+          {
+            "q": 2,
+            "opening": 0,
+            "collected": 5000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 2000,
+            "fee": 60,
+            "bills": [
+              {
+                "due": 3,
+                "face": 2000,
+                "fee": 60
+              }
+            ],
+            "net": -11000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -4060
+          },
+          {
+            "q": 3,
+            "opening": -4060,
+            "collected": 1000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 7000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 3940
+          },
+          {
+            "q": 4,
+            "opening": 3940,
+            "collected": 8000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 6000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 17940
+          },
+          {
+            "q": 5,
+            "opening": 17940,
+            "collected": 15000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 9000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 41940
+          },
+          {
+            "q": 6,
+            "opening": 41940,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -46000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -4060
+          }
+        ],
+        "gap": 7060,
+        "low": 2,
+        "cost": 60,
+        "closing": -4060
+      },
+      "both": {
+        "rows": [
+          {
+            "q": 1,
+            "opening": 18000,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -18000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 0
+          },
+          {
+            "q": 2,
+            "opening": 0,
+            "collected": 5000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 2000,
+            "fee": 60,
+            "bills": [
+              {
+                "due": 3,
+                "face": 2000,
+                "fee": 60
+              }
+            ],
+            "net": -11000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -4060
+          },
+          {
+            "q": 3,
+            "opening": -4060,
+            "collected": 1000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 7000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 3940
+          },
+          {
+            "q": 4,
+            "opening": 3940,
+            "collected": 8000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 6000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 17940
+          },
+          {
+            "q": 5,
+            "opening": 17940,
+            "collected": 15000,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": 9000,
+            "principal": 0,
+            "debt": 0,
+            "closing": 41940
+          },
+          {
+            "q": 6,
+            "opening": 41940,
+            "collected": 0,
+            "borrowed": 0,
+            "interest": 0,
+            "face": 0,
+            "fee": 0,
+            "bills": [],
+            "net": -46000,
+            "principal": 0,
+            "debt": 0,
+            "closing": -4060
+          }
+        ],
+        "gap": 7060,
+        "low": 2,
+        "cost": 60,
+        "closing": -4060
+      }
+    }
+  }
+]

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use QuarterPlan, please cite this version of the software."
+title: "QuarterPlan: Multi-period production planning and cash-flow simulation"
+type: software
+authors:
+  - name: "WMM-702702"
+    website: "https://github.com/WMM-702702"
+version: "0.2.0"
+repository-code: "https://github.com/WMM-702702/QuarterPlan"
+url: "https://wmm-702702.github.io/QuarterPlan/"
+license: MIT
+keywords:
+  - production planning
+  - cash flow
+  - rolling horizon
+  - mixed-integer linear programming

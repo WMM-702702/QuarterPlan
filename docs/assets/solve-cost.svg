@@ -1,0 +1,60 @@
+<svg aria-labelledby="title desc" font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 489" width="1080" height="489" role="img">
+  <title id="title">模型改写后，搜索次数和实际用时怎么变？</title>
+  <desc id="desc">只比较两种写法都报告最优、且利润相同的 1,588 对。每行列出同一批工厂的两组中位数。</desc>
+  <rect x="0" y="0" width="1080.00" height="489" fill="#ffffff" />
+  <rect x="34" y="30" width="5.00" height="26" fill="#007b63" />
+  <text font-size="26" text-anchor="start" font-weight="700" x="54" y="52" fill="#162d3e">模型改写后，搜索次数和实际用时怎么变？</text>
+  <text font-size="17" text-anchor="start" font-weight="400" x="54" y="84" fill="#51687b">只比较两种写法都报告最优、且利润相同的 1,588 对。每行列出同一批工厂的两组中位数。</text>
+  <rect x="34" y="108" width="1012.00" height="1" fill="#dfe7eb" />
+  <text font-size="17" text-anchor="start" font-weight="400" x="40" y="148" fill="#51687b">产品 × 季度</text>
+  <text font-size="17" text-anchor="start" font-weight="400" x="210" y="148" fill="#51687b">用时（秒）</text>
+  <text font-size="17" text-anchor="start" font-weight="400" x="660" y="148" fill="#51687b">搜索节点数</text>
+  <rect x="855" y="136" width="18.00" height="10" fill="#436ab0" />
+  <text font-size="16" text-anchor="start" font-weight="400" x="880" y="147" fill="#436ab0">原写法</text>
+  <rect x="959" y="136" width="18.00" height="10" fill="#007b63" />
+  <text font-size="16" text-anchor="start" font-weight="400" x="984" y="147" fill="#007b63">改写后</text>
+  <text font-size="20" text-anchor="start" font-weight="600" x="40" y="192" fill="#162d3e">2 × 4</text>
+  <text font-size="15" text-anchor="start" font-weight="400" x="40" y="215" fill="#51687b">400 对</text>
+  <rect x="210" y="176" width="8.82" height="14" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="575" y="189" fill="#436ab0">0.147</text>
+  <rect x="660" y="176" width="0.53" height="14" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="1040" y="189" fill="#436ab0">3</text>
+  <rect x="210" y="200" width="10.31" height="14" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="575" y="213" fill="#007b63">0.172</text>
+  <rect x="660" y="200" width="0.88" height="14" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="1040" y="213" fill="#007b63">5</text>
+  <rect x="34" y="235" width="1012.00" height="1" fill="#dfe7eb" />
+  <text font-size="20" text-anchor="start" font-weight="600" x="40" y="264" fill="#162d3e">3 × 6</text>
+  <text font-size="15" text-anchor="start" font-weight="400" x="40" y="287" fill="#51687b">399 对</text>
+  <rect x="210" y="248" width="52.82" height="14" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="575" y="261" fill="#436ab0">0.880</text>
+  <rect x="660" y="248" width="20.65" height="14" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="1040" y="261" fill="#436ab0">117</text>
+  <rect x="210" y="272" width="55.79" height="14" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="575" y="285" fill="#007b63">0.930</text>
+  <rect x="660" y="272" width="17.12" height="14" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="1040" y="285" fill="#007b63">97</text>
+  <rect x="34" y="307" width="1012.00" height="1" fill="#dfe7eb" />
+  <text font-size="20" text-anchor="start" font-weight="600" x="40" y="336" fill="#162d3e">3 × 8</text>
+  <text font-size="15" text-anchor="start" font-weight="400" x="40" y="359" fill="#51687b">396 对</text>
+  <rect x="210" y="320" width="116.26" height="14" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="575" y="333" fill="#436ab0">1.938</text>
+  <rect x="660" y="320" width="87.62" height="14" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="1040" y="333" fill="#436ab0">496.5</text>
+  <rect x="210" y="344" width="133.27" height="14" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="575" y="357" fill="#007b63">2.221</text>
+  <rect x="660" y="344" width="70.24" height="14" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="1040" y="357" fill="#007b63">398</text>
+  <rect x="34" y="379" width="1012.00" height="1" fill="#dfe7eb" />
+  <text font-size="20" text-anchor="start" font-weight="600" x="40" y="408" fill="#162d3e">4 × 8</text>
+  <text font-size="15" text-anchor="start" font-weight="400" x="40" y="431" fill="#51687b">393 对</text>
+  <rect x="210" y="392" width="271.39" height="14" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="575" y="405" fill="#436ab0">4.523</text>
+  <rect x="660" y="392" width="287.82" height="14" fill="#436ab0" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="1040" y="405" fill="#436ab0">1,631</text>
+  <rect x="210" y="416" width="284.16" height="14" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="575" y="429" fill="#007b63">4.736</text>
+  <rect x="660" y="416" width="208.76" height="14" fill="#007b63" />
+  <text font-size="17" text-anchor="end" font-weight="600" x="1040" y="429" fill="#007b63">1,183</text>
+  <text font-size="16" text-anchor="start" font-weight="400" x="38" y="469" fill="#51687b">逐对比较：改写后搜索节点更少的 862 对里，有 366 对用时更长。HiGHS 1.16.1，每次限时 45 秒。</text>
+</svg>

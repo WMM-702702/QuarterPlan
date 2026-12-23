@@ -1,0 +1,236 @@
+.fund-header,
+.fund-intro,
+.fund-ledger .panel-head {
+  flex-wrap: wrap;
+}
+.fund-input {
+  padding: 18px var(--xx);
+}
+.fund-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fund-intro p,
+.fund-ledger .panel-head span,
+.fund-compare h2 small {
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--dim);
+}
+.fund-intro p {
+  margin-top: 8px;
+  line-height: 1.9;
+}
+.fund-input fieldset {
+  border: none;
+  padding: 0;
+  margin: 16px 0 0;
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+.fund-input h3 {
+  font-weight: 550;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.fund-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+}
+.fund-fields label {
+  display: grid;
+  gap: 5px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.fund-fields input {
+  color: var(--ink);
+  font-size: 14px;
+}
+.fund-input :is(h2, h3),
+.fund-ledger h2 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.fund-actions,
+.fund-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.fund-summary {
+  gap: 2px 16px;
+}
+.fund-summary span {
+  white-space: nowrap;
+}
+.fund-input form .fund-actions {
+  justify-content: flex-end;
+}
+.fund-compare h2 small {
+  margin-left: 10px;
+}
+.fund-compare,
+.fund-ledger {
+  font-variant-numeric: tabular-nums;
+}
+.fund-compare td,
+.fund-ledger td {
+  height: 43px;
+}
+.fund-compare tr {
+  cursor: pointer;
+}
+.fund-compare thead tr {
+  cursor: auto;
+}
+.fund-compare tbody tr:hover td {
+  background: #f4f9fb;
+}
+.fund-compare tbody .chosen td {
+  background: var(--soft);
+}
+.fund-compare td button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  font-weight: 550;
+}
+.fund-compare td button[aria-pressed="true"],
+.fund-ok,
+.fund-rules a {
+  color: #007257;
+}
+.fund-compare td button[aria-pressed="false"] svg,
+.fund-zero {
+  color: #8b9aab;
+}
+.fund-short {
+  color: #bb471e;
+}
+.fund-cost {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  align-items: center;
+}
+.fund-cost span {
+  height: 7px;
+  border-radius: 2px;
+  background: #7998c9;
+}
+.chosen .fund-cost span {
+  background: var(--green);
+}
+.fund-notes {
+  padding: 14px var(--xx);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.85;
+  color: #4c5b6d;
+}
+.fund-notes b {
+  display: inline-block;
+  min-width: 32px;
+}
+.fund-rules {
+  font-size: 13px;
+  color: #526478;
+  line-height: 1.85;
+}
+.fund-rules summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 550;
+  cursor: pointer;
+  width: fit-content;
+}
+.fund-rules summary::after {
+  content: "+";
+  font-size: 16px;
+}
+.fund-rules[open] summary::after {
+  content: "−";
+}
+.fund-rules p {
+  max-width: 880px;
+  margin-top: 7px;
+}
+@media (max-width: 920px) {
+  .fund-compare :is(td, th),
+  .fund-ledger :is(td, th) {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+  .fund-compare :is(td, th):first-child,
+  .fund-ledger :is(td, th):first-child {
+    position: sticky;
+    left: 0;
+    box-shadow: 1px 0 var(--line);
+  }
+  .fund-compare td:first-child,
+  .fund-ledger td:first-child {
+    background: white;
+  }
+  .fund-cost span {
+    display: none;
+  }
+  .fund-compare td button {
+    gap: 4px;
+  }
+  .fund-ledger .panel-head {
+    padding-block: 14px;
+    row-gap: 6px;
+  }
+  .fund-compare h2 small {
+    display: none;
+  }
+  .fund-compare .panel-foot {
+    display: block;
+    line-height: 1.8;
+  }
+  .fund-fields input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 580px) {
+  .page-header.fund-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .fund-header .seg button {
+    flex: 1;
+    padding-inline: 4px;
+  }
+  .fund-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fund-intro h2 {
+    line-height: 1.6;
+  }
+  .fund-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+    gap: 2px 6px;
+  }
+  .fund-intro > div:first-child {
+    width: 100%;
+  }
+  .fund-ledger .panel-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .fund-compare .panel-head {
+    gap: 4px;
+  }
+  .fund-input .btn {
+    padding-inline: 10px;
+  }
+}

@@ -1,0 +1,43 @@
+<svg aria-labelledby="title desc" font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 464" width="1080" height="464" role="img">
+  <title id="title">六季工厂：把计划从一季延长到三季，发生了什么？</title>
+  <desc id="desc">日常波动下的 600 组订单。利润差只取六种规划长度都能付款的 139 组，以三季计划为参照。</desc>
+  <rect x="0" y="0" width="1080.00" height="464" fill="#ffffff" />
+  <rect x="34" y="30" width="5.00" height="26" fill="#007b63" />
+  <text font-size="26" text-anchor="start" font-weight="700" x="54" y="52" fill="#162d3e">六季工厂：把计划从一季延长到三季，发生了什么？</text>
+  <text font-size="17" text-anchor="start" font-weight="400" x="54" y="84" fill="#51687b">日常波动下的 600 组订单。利润差只取六种规划长度都能付款的 139 组，以三季计划为参照。</text>
+  <rect x="34" y="108" width="1012.00" height="1" fill="#dfe7eb" />
+  <text font-size="17" text-anchor="start" font-weight="400" x="36" y="150" fill="#51687b">规划长度</text>
+  <text font-size="17" text-anchor="start" font-weight="400" x="183" y="150" fill="#51687b">有过资金缺口的订单组数</text>
+  <text font-size="17" text-anchor="end" font-weight="400" x="1040" y="150" fill="#51687b">相对三季的利润差中位数</text>
+  <text font-size="19" text-anchor="start" font-weight="600" x="40" y="190" fill="#436ab0">看 1 季</text>
+  <rect x="183" y="173" width="460.00" height="17" fill="#edf2f6" />
+  <rect x="183" y="173" width="4.60" height="17" fill="#436ab0" />
+  <text font-size="18" text-anchor="end" font-weight="600" x="702" y="189" fill="#436ab0">6</text>
+  <text font-size="19" text-anchor="end" font-weight="600" x="1040" y="190" fill="#162d3e">−15,840 元</text>
+  <text font-size="19" text-anchor="start" font-weight="600" x="40" y="234" fill="#436ab0">看 2 季</text>
+  <rect x="183" y="217" width="460.00" height="17" fill="#edf2f6" />
+  <rect x="183" y="217" width="341.93" height="17" fill="#436ab0" />
+  <text font-size="18" text-anchor="end" font-weight="600" x="702" y="233" fill="#436ab0">446</text>
+  <text font-size="19" text-anchor="end" font-weight="600" x="1040" y="234" fill="#162d3e">0 元</text>
+  <text font-size="19" text-anchor="start" font-weight="600" x="40" y="278" fill="#007b63">看 3 季</text>
+  <rect x="183" y="261" width="460.00" height="17" fill="#edf2f6" />
+  <rect x="183" y="261" width="350.37" height="17" fill="#007b63" />
+  <text font-size="18" text-anchor="end" font-weight="600" x="702" y="277" fill="#007b63">457</text>
+  <text font-size="19" text-anchor="end" font-weight="600" x="1040" y="278" fill="#007b63">参照</text>
+  <text font-size="19" text-anchor="start" font-weight="600" x="40" y="322" fill="#436ab0">看 4 季</text>
+  <rect x="183" y="305" width="460.00" height="17" fill="#edf2f6" />
+  <rect x="183" y="305" width="345.77" height="17" fill="#436ab0" />
+  <text font-size="18" text-anchor="end" font-weight="600" x="702" y="321" fill="#436ab0">451</text>
+  <text font-size="19" text-anchor="end" font-weight="600" x="1040" y="322" fill="#162d3e">−0.5 元</text>
+  <text font-size="19" text-anchor="start" font-weight="600" x="40" y="366" fill="#436ab0">看 5 季</text>
+  <rect x="183" y="349" width="460.00" height="17" fill="#edf2f6" />
+  <rect x="183" y="349" width="351.90" height="17" fill="#436ab0" />
+  <text font-size="18" text-anchor="end" font-weight="600" x="702" y="365" fill="#436ab0">459</text>
+  <text font-size="19" text-anchor="end" font-weight="600" x="1040" y="366" fill="#162d3e">−0.5 元</text>
+  <text font-size="19" text-anchor="start" font-weight="600" x="40" y="410" fill="#436ab0">看 6 季</text>
+  <rect x="183" y="393" width="460.00" height="17" fill="#edf2f6" />
+  <rect x="183" y="393" width="351.90" height="17" fill="#436ab0" />
+  <text font-size="18" text-anchor="end" font-weight="600" x="702" y="409" fill="#436ab0">459</text>
+  <text font-size="19" text-anchor="end" font-weight="600" x="1040" y="410" fill="#162d3e">−0.5 元</text>
+  <text font-size="16" text-anchor="start" font-weight="400" x="38" y="446" fill="#51687b">每季都按最新的库存与余额重算，只执行第一季。每根横条的全长代表 600 组。</text>
+</svg>

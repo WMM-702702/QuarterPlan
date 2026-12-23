@@ -17,6 +17,7 @@ import {
   FlaskConical,
   Gauge,
   GraduationCap,
+  Landmark,
   LayoutDashboard,
   LoaderCircle,
   Menu,
@@ -52,6 +53,7 @@ import {
 } from "./domain";
 import { Dashboard } from "./Dashboard";
 import { Practice } from "./Practice";
+import { Funding } from "./Funding";
 import { Protection } from "./Protection";
 import { Review } from "./Review";
 import { Repair } from "./Decision";
@@ -73,6 +75,7 @@ const sections: [string, [Page, string, LucideIcon][]][] = [
       ["cash", "资金流水", Wallet],
       ["compare", "方案对比", ArrowLeftRight],
       ["practice", "决策练习", GraduationCap],
+      ["funding", "资金周转", Landmark],
     ],
   ],
   [
@@ -375,8 +378,9 @@ function App() {
   };
   const s = plan.scenario;
   const risk = run.periods.find((r) => r.gap > 0);
-  const practice = page === "practice";
+  const practice = page === "practice" || page === "funding";
   const pages: Record<Page, React.ReactNode> = {
+    funding: <Funding progress={(cancel) => <SolveProgress cancel={cancel} />} />,
     practice: (
       <Practice
         busy={busy}
