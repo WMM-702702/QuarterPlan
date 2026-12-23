@@ -1,26 +1,117 @@
-<p align="center">
-  <img src="docs/assets/cover.webp" width="100%" alt="QuarterPlan  多季度产销与现金流联合优化">
-</p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/cover.webp">
+  <img src="docs/assets/cover.gif" width="100%" alt="QuarterPlan 学创杯经营决策训练：在六个季度里安排生产、接单和回款。工厂里的小车在仓库和生产线之间运货。">
+</picture>
 
-<p align="center">
-  <a href="web/public/QuarterPlan-factory.xlsx?raw=true"><strong>下载 Excel 练习表</strong></a> ·
-  <a href="docs/guide.md#seasons">四季经营</a> ·
-  <a href="#run">运行项目</a> ·
-  <a href="notebooks/three-units.ipynb">Python 算例</a> ·
-  <a href="docs/model.md">数学模型与证明</a> ·
-  <a href="docs/experiments.md">复现实验</a> ·
-  <a href="docs/guide.md">使用指南</a>
-</p>
+## 2025 学创杯全国特等奖，从我们队的 Excel 表说起
 
-一家工厂共用一条生产线。每季要决定：**每种产品做多少、接多少现款单、赊销多少，才能按时付款并尽量多赚？**
+第十二届“学创杯”全国总决赛，我和队友拿到了**创业综合模拟赛项全国特等奖**。我在队里负责整体决策。我们在《创业之星》里经营公司，在 Excel 里拉表算账。每季做决定前，我们会把几种方案列在一起，算出参考值再拍板。
 
-QuarterPlan 用 Python 把开工费、工时、库存和回款日期放进同一份计划。六季示例中，只优化当季可赚 300,088 元；每次安排未来三季、只执行第一季，合计多赚 **21,094 元（7.0%）**，距离提前知道全部订单时的最高利润还差 **229 元**。[这 229 元出在哪一季？](#review)
+今年带学弟学妹备赛，我想让大家拿同一批订单再做一遍，**第二遍只改一个决定**。比如第一季少做 137 件手环，等第二季真有订单了再做。省下了仓储费，手里的钱就一定更多吗？
 
-[拿 2,400 组订单检验策略](#cash) · [两份“最优”答案相差 1 元](#checks) · [哪家工厂搜索量减半反而慢了？](docs/experiments.md#formulation)
+**QuarterPlan** 就是我赛后用 Python 写的《创业之星》经营决策训练工具。它沿用了队里用 Excel 比方案的办法。你填一份生产和接单计划，程序再排一份，逐笔算到第六季。哪一季少赚了钱，哪笔生产款付不起，都能翻开流水核对。
 
-> **项目起点**　2025 年参加“学创杯”创业综合模拟赛项时，我负责团队整体决策，和队友用 Excel 测算经营方案，获得全国特等奖。QuarterPlan 是赛后重新建模的独立项目，使用自拟的工厂和订单数据。
+下面三道练习，第一道改两格 Excel，第二道换一季生产，第三道和队友分头做完再对账。[源码](quarterplan/)和[实验数据](experiments/)按 [MIT 许可](LICENSE)分享。
 
-## 赊销每件多赚 30 元，为什么还要接现款单？
+[下载 Excel 练习表](web/public/QuarterPlan-factory.xlsx?raw=true) · [运行工作台](#run) · [四季经营挑战](#challenge) · [看六季复盘](#review) · [Python 算例](notebooks/three-units.ipynb) · [数学模型](docs/model.md) · [复现实验](docs/experiments.md)
+
+### 我们那届怎么比
+
+[2025 年总决赛通知](http://www.xcbds.com/cyds/article/detail_view?id=2073)把创业综合模拟分为软件对抗和创业计划书两部分，小组第一名分别计 70 分和 30 分。软件对抗要连续经营**六个虚拟季度**，开赛前抽签决定模板和数据。[第 9 页：六季赛制与分值](http://www.xcbds.com/cyds/dam/userfiles/images/20250928-173446341.jpg) · [第 10 页：软件成绩怎么算](http://www.xcbds.com/cyds/dam/userfiles/images/20250928-173502182.jpg)
+
+我挑了队里最需要一起算的一件事：**销售答应了交货，生产来得及做，财务能不能按时付钱？** 以下练习参考《创业之星》公开的智能手环模板，使用自拟的工厂、订单和金额。
+
+<a id="excel"></a>
+## 第二季还款前：把多少件赊销改成现款？
+
+在《创业之星》里，下一季一开头就到账的钱，能拿来还这一季末到期的借款吗？按[智能手环标准练习规则](http://www.xcbds.com/cyds/dam/userfiles/files/20260106-145223798.pdf)第 16 页，本季末第 16 步是**银行还贷**，下季初第 3 步才是**收回应收账款**。第 17 页说明，比赛按当场抽到的模板执行。
+
+打开[六季工厂练习表](web/public/QuarterPlan-factory.xlsx?raw=true)，看「我的方案」第 14 行。第二季已经安排生产 160 件 Air，现款卖 26 件，赊销 134 件。还本后预计剩 8,434 元，离练习表设的 16,000 元留款要求差 **7,566 元**。
+
+每件赊销能卖 334 元，下季才收钱。现款只卖 298 元，本季就能用。保持总件数不变，**你会把多少件改成现款？** 可以先改 `E14` 和 `F14`，再对答案。
+
+<details>
+<summary>展开对账：改 25 件和改 26 件，差在哪儿？</summary>
+
+| 第二季 Air | E14 现款 | F14 赊销 | 还本后余额 | 比 16,000 元多或少 |
+| :--- | ---: | ---: | ---: | ---: |
+| 原计划 | 26 | 134 | 8,434 元 | −7,566 元 |
+| 换 25 件 | 51 | 109 | 15,884 元 | −116 元 |
+| 换 26 件 | 52 | 108 | 16,182 元 | +182 元 |
+
+每换一件，第二季就多收到 298 元。7,566 ÷ 298 约等于 25.39，整件销售得向上取整，**至少换 26 件**。代价也算得出来：每件少卖 36 元，合计少赚 936 元。
+
+在「导入导出 → 导入方案或练习表」选中改好的表，程序会指出改动的单元格。[查看 Excel 操作步骤](docs/guide.md#excel)
+
+![第二季两格的调整：现款从 26 增到 52，赊销从 134 减到 108](docs/assets/workbook.webp)
+
+</details>
+
+<a id="timing"></a>
+## 回到第一季：为什么偏要提前做 137 件？
+
+换一份计划。让程序先排第一到第三季，只执行第一季；拿到实际余额和库存，再排第二到第四季。这种做法叫**滚动优化**。
+
+第一季开始时有 20 件 Air，当季要交 171 件，做 151 件就够了。程序却排了 **288 件**，多做的 137 件要多交 685 元仓储费。把这 137 件移到第二季，其他生产和接单决定完全不动，看看两份计划的第二季：
+
+| 第二季的流水 | 第一季提前做 | 第二季再做 |
+| :--- | ---: | ---: |
+| 可用工时 | 1,940 小时 | 1,940 小时 |
+| 计划占用 | 1,316 小时 | 1,727 小时 |
+| 收回上季货款后 | 91,221 元 | 116,566 元 |
+| 本季开工和生产要付 | 91,220 元 | 119,780 元 |
+| **付完这笔钱** | **剩 1 元** | **差 3,214 元** |
+
+晚做一季，机器还空着 **213 小时**。真正卡住的是开工费。提前做时，第一季已经为 Air 付过开工费，第二季可以直接从仓库发货。晚做就得再付一次 3,900 元开工费。省下 685 元，反而多花 3,215 元，原来那 1 元余额就变成了 3,214 元缺口。
+
+[下载晚一季生产的方案](docs/cases/q2-air.json?raw=true) · [查看输入明细](docs/cases/q2-air.json) · [核对两份计划的测试](tests/test_simulation.py)
+
+<details>
+<summary>在工作台复算：找到第二季那笔付不出的钱</summary>
+
+1. 用「导入导出 → 导入方案或练习表」打开 `q2-air.json`。
+2. 在「资金流水」里把「滚动优化」切到「我的方案」，点「定位 Q2」。第三行是开工和生产，第四行才是当季现款到账。
+3. 切回「滚动优化」，第三行余额变成 1 元。两次对比固定了接单数量，允许重新选订单时，还能找到别的排法。
+
+![第二季开工要付 119,780 元，收回上季货款后只有 116,566 元](docs/assets/q2-cash.webp)
+
+也可以在仓库根目录运行 `python -m quarterplan --input docs/cases/q2-air.json`。缺款后的数字用来定位问题，这份计划不能原样执行。
+
+</details>
+
+<a id="challenge"></a>
+## 跟队友分头做一局：第三季缺钱，最迟哪季改？
+
+在「决策练习 → 四季经营」选**第 4 组 · 旺季备货**。这组把备货问题缩成四季。第一季都选「只算这季」，第二季各自选。以下是提交前按预测看到的数，提交后才知道实际订单。
+
+| 第二季的选择 | 本季生产 Pro | 预计季末现金 | 预计留下的 Pro |
+| :--- | ---: | ---: | ---: |
+| 只算这季 | 52 件 | 29,122 元 | 0 件 |
+| 按预测排产 | 159 件 | 7,187 元 | 107 件 |
+| 按八成排产 | 151 件 | 6,926 元 | 112 件 |
+
+<details>
+<summary>做完再看：全组 119 条走法，只有 3 条既能按时付款，又能在每季末至少留下 5,000 元</summary>
+
+第二季选「只算这季」，实际留下 28,603 元和 5 件 Pro。第三季只有 340 个工时，还要还 15,000 元本金。接下来的两种安排，一种季末只剩 420 元，另一种连款都付不完，还差 163 元。**等到第三季再调整，已经晚了。**
+
+第二季改选「按预测排产」，手里只剩 6,668 元，却有 112 件 Pro。第三季选「按八成排产」，这一季不用再生产 Pro，钱可以拿去生产 Lite。季末刚好留下 **5,027 元**，比要求多 27 元。
+
+第四季继续「按八成排产」，四季累计利润 **29,731 元**，是这一组备选走法中资金达标的最高值。做完可以点「保存复盘图」，对照队友的选择，看第一次分歧出在哪一季。
+
+[本组原始记录 PS-0002](web/data/seasons.json) · [四季经营玩法](docs/guide.md#seasons) · [逐条核算程序](tests/test_seasons.py)
+
+</details>
+
+<a id="run"></a>
+## 开始使用
+
+[使用指南](docs/guide.md) · [安装、离线运行和 Windows 打包](docs/guide.md#build) · [练习表](web/public/QuarterPlan-factory.xlsx?raw=true)
+
+**做练习**　Windows x64 便携包解压后双击 `Start QuarterPlan.cmd`。从「决策练习」进入 12 道短题或 [4 组四季经营挑战](docs/guide.md#seasons)。先选生产和接单方案，提交后才揭晓订单。第 4 组中，119 条走法只有 3 条能全程付清款项。
+
+<details>
+<summary>第一次接触赊销？先试试工作台里的「还款日的 100 件订单」</summary>
 
 今天有 12,000 元。生产 100 件要先付 10,000 元，季末还要偿还 6,000 元本金。现款每件 150 元，赊销每件 180 元，但要等到下季才到账。现款最多 60 单，赊销最多 80 单。你会怎么接？
 
@@ -28,10 +119,7 @@ QuarterPlan 用 Python 把开工费、工时、库存和回款日期放进同一
 
 接满 80 件赊销时，账面利润有 7,400 元，季末却差 1,000 元。把 **7 件** 换成现款，少赚 210 元，就能还完钱并剩下 50 元。只换 6 件还差 100 元。[手算过程与代码](docs/model.md#repayment)
 
-<a id="run"></a>
-## 开始使用
-
-**做练习**　Windows x64 便携包解压后双击 `Start QuarterPlan.cmd`。从「决策练习」进入 12 道短题或 [4 组四季经营挑战](docs/guide.md#seasons)。先选生产和接单方案，提交后才揭晓订单。第 4 组中，119 条走法只有 3 条能全程付清款项。
+</details>
 
 **用 Excel 练习**　修改练习表的 `D10:F27` 并保存，在「导入导出 → 导入方案或练习表」打开文件。工作台会指出改动的格子，并用表中工厂条件重新算账。只想换接单方案，也能[直接粘贴五列](docs/guide.md#excel)。
 
@@ -56,11 +144,11 @@ python -m uvicorn quarterplan.api:app --host 127.0.0.1 --port 8765
 打开 [本机工作台](http://127.0.0.1:8765/)。另有[不需要服务器计算的浏览器版、Windows 打包与 Docker 说明](docs/guide.md#build)。
 
 <a id="review"></a>
-## 为什么第一季要多做 137 件？
+## 六季复盘：多赚的 21,094 元和没赚到的 229 元
 
 ![六季度工厂的真实求解结果，第二季生产付款后只剩 1 元](docs/overview.webp)
 
-第一季的 Air 订单已经交完，工厂还剩一部分工时。只看这一季，提前生产会多付仓储费。把第二季的旺季订单也算进去，最优的第一步变成了**多做 137 件 Air**。
+上面那份[晚一季生产的方案](#timing)故意锁住了接单数。现在允许每种方法自己选产量和订单。用同一份[六季工厂数据](quarterplan/examples/factory.json)，每次安排三季，比只安排当季多赚 **7.0%**。
 
 | 六季度工厂，订单按预测兑现 | 累计经营利润 | 比单季决策多赚 |
 | :--- | ---: | ---: |
@@ -68,7 +156,7 @@ python -m uvicorn quarterplan.api:app --host 127.0.0.1 --port 8765
 | 每次规划三季，只执行第一季 | 321,182 元 | 21,094 元 |
 | 一次规划六季，HiGHS 与 CBC 结果一致 | 321,411 元 | 21,323 元 |
 
-**前两季多赚的 3,489 元来自哪里？** 提前备货腾出了旺季的工时。两季合计多卖 202 件 Lite、少卖 129 件 Air，销售收入减去产品成本后多出 2,774 元。再加上少付的 1,400 元开工费，扣掉 685 元仓储费，正好是 3,489 元。[按产品查看利润差](docs/comparison.webp)
+**第一、二季：换了产品组合。** 这次比较的是滚动优化和单季优化。第二季，前者不生产 Air，后者不生产 Lite。两季合计，前者多卖 202 件 Lite、少卖 129 件 Air，销售收入减去产品成本后多出 2,774 元。再加上少付的 1,400 元开工费，扣掉 685 元仓储费，前两季净多赚 **3,489 元**。[按产品查看利润差](docs/comparison.webp)
 
 **仓库只能再留 136 件 Air 呢？** 重新排产后，工厂只留下 128 件。多给最后一个位置，工厂反而会多做 9 件：第一季多付 45 元仓储费，第二季多赚 48 元，净收益只有 **3 元**。如果租这个位置要花 10 元，就不值得租。
 
@@ -81,7 +169,7 @@ python -m uvicorn quarterplan.api:app --host 127.0.0.1 --port 8765
 
 </details>
 
-**还差的 229 元呢？** 事后把六季订单全部给模型，固定前两季的原决定，重排后四季，仍能赚到 321,411 元。再固定第三季，最高利润降至 321,182 元。后三季的决定没再拉大差额。[逐季复盘的计算方法](docs/model.md#hindsight) · [用另一款求解软件核对](experiments/horizon.py)
+**第三季：哪一步让我们少赚了 229 元？** 事后把六季订单全部给模型，固定前两季的原决定，重排后四季，仍能赚到 321,411 元。再固定第三季，最高利润降至 321,182 元。后三季的决定没再拉大差额。[逐季复盘的计算方法](docs/model.md#hindsight) · [用另一款求解软件核对](experiments/horizon.py)
 
 <details>
 <summary>逐季对账：为什么第三季多花钱，第六季才赚回来？</summary>
@@ -90,7 +178,7 @@ python -m uvicorn quarterplan.api:app --host 127.0.0.1 --port 8765
 
 </details>
 
-**最后一季的现款订单少 1%，结果会反过来。** 固定两份排产与接单决定，原来多赚 229 元的方案，改成少赚 74 元。一件多备的 Air 没卖掉，少收 298 元，还要多付 5 元仓储费。两份计划都能付款。
+**第六季：现款订单少 1%，提前备货的收益就反过来了。** 固定两份排产与接单决定，原来多赚 229 元的方案，改成少赚 74 元。一件多备的 Air 没卖掉，少收 298 元，还要多付 5 元仓储费。两份计划都能付款。
 
 [逐步看 Python 算例](notebooks/three-units.ipynb) · [在网页上把 100% 调到 99%](docs/guide.md#three-units)
 
@@ -98,7 +186,7 @@ python -m uvicorn quarterplan.api:app --host 127.0.0.1 --port 8765
 
 <a id="cash"></a>
 
-## 现金保护的代价
+## 当订单只来八成，留足还款的钱要少赚多少？
 
 假设前三季的生产和接单上限一旦排定就不能改。下表让同一份计划分别遇到正常订单、只有八成的订单。两列回答的是不同问题。
 
@@ -123,7 +211,7 @@ python -m uvicorn quarterplan.api:app --host 127.0.0.1 --port 8765
 [全部实验与复现方法](docs/experiments.md) · [2,400 组原始订单及结果](experiments/holdout.csv) · [订单下限的影响](experiments/sensitivity.csv)
 
 <a id="checks"></a>
-## 求解器说已找到最优，怎么核对？
+## 两份“最优”方案差了 1 元，怎么核对？
 
 同一批产品和订单，用两种[数学上等价的写法](docs/model.md#prefix)求解。工厂 `F38-246` 的两个结果都显示已最优，却分别是 **101,323 元**和 **101,322 元**。差一元，究竟信谁？
 
@@ -160,4 +248,4 @@ python -m experiments.report
 
 欢迎提交自拟训练题和反例。请附上已知条件、原决定，以及第一笔与预期不同的收付金额。不要提交账号、个人信息或未获授权的比赛资料。
 
-**English.** QuarterPlan is a reproducible production planning lab for fixed setup costs, shared capacity and delayed payments. It compares rolling policies on matched synthetic demand paths and verifies each plan with a separate cash and inventory ledger. Run `python -m quarterplan --example factory --protect` for a command-line comparison.
+**English.** QuarterPlan is a training and replay tool for the Xuechuang Cup business simulation. It grew out of our team’s Excel calculations for the 2025 competition. The Python model uses synthetic orders, fixed setup costs, shared capacity and delayed payments. It compares rolling policies on matched synthetic demand paths and verifies each plan with a separate cash and inventory ledger. Run `python -m quarterplan --example factory --protect` for a command-line comparison.

@@ -1,0 +1,262 @@
+{
+  "scenario": {
+    "name": "智能手环工厂",
+    "cash": 118000,
+    "reserve": 16000,
+    "receivable": 14000,
+    "products": [
+      {
+        "name": "轻享手环 Lite",
+        "cost": 120,
+        "hours": 2,
+        "setup": 2500,
+        "holding": 4,
+        "stock": 36,
+        "spot_price": 194,
+        "credit_price": 218
+      },
+      {
+        "name": "运动手环 Air",
+        "cost": 180,
+        "hours": 3,
+        "setup": 3900,
+        "holding": 5,
+        "stock": 20,
+        "spot_price": 298,
+        "credit_price": 334
+      },
+      {
+        "name": "旗舰手环 Pro",
+        "cost": 260,
+        "hours": 4,
+        "setup": 5200,
+        "holding": 8,
+        "stock": 12,
+        "spot_price": 440,
+        "credit_price": 490
+      }
+    ],
+    "periods": [
+      {
+        "capacity": 1620,
+        "overhead": 18500,
+        "debt": 59000,
+        "demands": [
+          {
+            "spot": 112,
+            "credit": 95
+          },
+          {
+            "spot": 96,
+            "credit": 75
+          },
+          {
+            "spot": 63,
+            "credit": 47
+          }
+        ]
+      },
+      {
+        "capacity": 1940,
+        "overhead": 19200,
+        "debt": 33000,
+        "demands": [
+          {
+            "spot": 110,
+            "credit": 140
+          },
+          {
+            "spot": 132,
+            "credit": 134
+          },
+          {
+            "spot": 120,
+            "credit": 108
+          }
+        ]
+      },
+      {
+        "capacity": 1710,
+        "overhead": 23800,
+        "debt": 15000,
+        "demands": [
+          {
+            "spot": 98,
+            "credit": 82
+          },
+          {
+            "spot": 100,
+            "credit": 84
+          },
+          {
+            "spot": 68,
+            "credit": 66
+          }
+        ]
+      },
+      {
+        "capacity": 2120,
+        "overhead": 23000,
+        "debt": 19000,
+        "demands": [
+          {
+            "spot": 143,
+            "credit": 152
+          },
+          {
+            "spot": 153,
+            "credit": 135
+          },
+          {
+            "spot": 111,
+            "credit": 115
+          }
+        ]
+      },
+      {
+        "capacity": 1960,
+        "overhead": 25200,
+        "debt": 12000,
+        "demands": [
+          {
+            "spot": 90,
+            "credit": 110
+          },
+          {
+            "spot": 108,
+            "credit": 85
+          },
+          {
+            "spot": 96,
+            "credit": 87
+          }
+        ]
+      },
+      {
+        "capacity": 2200,
+        "overhead": 25800,
+        "debt": 23000,
+        "demands": [
+          {
+            "spot": 159,
+            "credit": 166
+          },
+          {
+            "spot": 168,
+            "credit": 170
+          },
+          {
+            "spot": 140,
+            "credit": 116
+          }
+        ]
+      }
+    ]
+  },
+  "horizon": 3,
+  "guard": 80,
+  "manual": [
+    [
+      {
+        "make": 171,
+        "spot": 112,
+        "credit": 95
+      },
+      {
+        "make": 151,
+        "spot": 96,
+        "credit": 75
+      },
+      {
+        "make": 98,
+        "spot": 63,
+        "credit": 47
+      }
+    ],
+    [
+      {
+        "make": 202,
+        "spot": 75,
+        "credit": 127
+      },
+      {
+        "make": 137,
+        "spot": 3,
+        "credit": 134
+      },
+      {
+        "make": 228,
+        "spot": 120,
+        "credit": 108
+      }
+    ],
+    [
+      {
+        "make": 180,
+        "spot": 98,
+        "credit": 82
+      },
+      {
+        "make": 262,
+        "spot": 100,
+        "credit": 84
+      },
+      {
+        "make": 135,
+        "spot": 68,
+        "credit": 66
+      }
+    ],
+    [
+      {
+        "make": 295,
+        "spot": 143,
+        "credit": 152
+      },
+      {
+        "make": 210,
+        "spot": 153,
+        "credit": 135
+      },
+      {
+        "make": 225,
+        "spot": 111,
+        "credit": 115
+      }
+    ],
+    [
+      {
+        "make": 200,
+        "spot": 90,
+        "credit": 110
+      },
+      {
+        "make": 276,
+        "spot": 108,
+        "credit": 85
+      },
+      {
+        "make": 183,
+        "spot": 96,
+        "credit": 87
+      }
+    ],
+    [
+      {
+        "make": 207,
+        "spot": 41,
+        "credit": 166
+      },
+      {
+        "make": 254,
+        "spot": 167,
+        "credit": 170
+      },
+      {
+        "make": 256,
+        "spot": 140,
+        "credit": 116
+      }
+    ]
+  ]
+}

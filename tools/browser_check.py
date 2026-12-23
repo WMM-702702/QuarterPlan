@@ -129,6 +129,10 @@ def check(url, executable=None):
         page.locator(".bottleneck").click()
         expect(page.locator("h1")).to_have_text("资金流水")
         expect(page.locator(".ledger tbody tr").nth(2).locator("td").nth(2)).to_have_text("¥1")
+        click("Q1")
+        expect(page.locator(".ledger")).to_contain_text("¥22,560")
+        click("定位 Q2")
+        expect(page.locator(".ledger tbody tr").nth(2).locator("td").nth(2)).to_have_text("¥1")
         navigate("经营总览")
         page.wait_for_function(
             "Array.from(document.images).every(im=>im.complete&&im.naturalWidth>0)"

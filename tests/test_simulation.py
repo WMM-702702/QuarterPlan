@@ -1,9 +1,28 @@
+from pathlib import Path
+
 import pytest
 
 from quarterplan.catalog import example
 from quarterplan.ledger import State, execute
 from quarterplan.schema import Action, Request, Shock
 from quarterplan.simulation import compare, simulate
+
+
+def test_readme_air_case_delays_output_without_changing_sales():
+    path = Path(__file__).resolve().parents[1] / "docs/cases/q2-air.json"
+    plan = Request.model_validate_json(path.read_bytes())
+    assert plan.scenario == example("factory")
+    late = simulate(plan, "manual")["periods"]
+    early = simulate(plan, "rolling")["periods"]
+    assert early[0]["items"][1]["stock"] == 137
+    assert late[0]["items"][1]["stock"] == 0
+    assert early[1]["events"][2]["balance"] == 1
+    assert late[1]["capacity"] - late[1]["hours"] == 213
+    assert late[1]["events"][2]["balance"] == -3214
+    assert late[1]["gap"] == 3214
+    for a, b in zip(early, late, strict=True):
+        for x, y in zip(a["items"], b["items"], strict=True):
+            assert (x["spot"], x["credit"]) == (y["spot"], y["credit"])
 
 
 def test_late_payment_does_not_fund_current_production_or_debt():

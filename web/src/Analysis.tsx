@@ -177,7 +177,7 @@ export function Cash({ w }: { w: Workspace }) {
           全期最低余额出现在 Q{lowest.q} 的「{event.label}」，剩余 {money(lowest.low)}
           。期末还本减少现金，不扣经营利润。
         </span>
-        <button className="link" onClick={() => w.setQ(lowest.q)}>
+        <button className="link" onClick={() => w.setQ(lowest.q - 1)}>
           定位 Q{lowest.q}
           <ArrowRight size={15} />
         </button>
