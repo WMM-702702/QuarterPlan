@@ -105,11 +105,39 @@ def offline_restart(browser, url):
     )
 
 
+def slow_start(browser, url):
+    # Keep the runtime pending, without consuming two minutes in CI.
+    context = browser.new_context()
+    context.route(
+        "**/runtime/pyodide.mjs",
+        lambda route: route.fulfill(
+            content_type="text/javascript",
+            body="export const loadPyodide = () => new Promise(() => {});",
+        ),
+    )
+    page = context.new_page()
+    page.clock.install()
+    page.goto(url + "#funding")
+    page.get_by_role("button", name="调整收支").click()
+    page.get_by_label("期初余额").fill("12345")
+    page.get_by_role("button", name="比较四种方案").click()
+    cancel = page.get_by_role("button", name="取消求解")
+    expect(cancel).to_be_visible()
+    page.clock.fast_forward(125_000)
+    expect(cancel).to_be_visible()
+    cancel.click()
+    expect(page.get_by_label("期初余额")).to_have_value("12345")
+    assert not page.get_by_role("alert").count()
+    context.close()
+    print("Slow startup: still loading after 125s; cancel kept the input", flush=True)
+
+
 def check(url, executable=None):
     if not url.endswith("/"):
         raise ValueError("Use the site root including its trailing slash")
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, executable_path=executable)
+        slow_start(browser, url)
         context = browser.new_context(viewport={"width": 1376, "height": 900})
         page = context.new_page()
         page.set_default_timeout(60000)

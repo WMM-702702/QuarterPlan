@@ -1,5 +1,9 @@
 # 更新记录
 
+## [0.2.1](https://github.com/WMM-702702/QuarterPlan/releases/tag/v0.2.1)
+
+浏览器首次下载约 19 MB 的组件时，最多等待 10 分钟。计算环境准备好后，才开始计算每次求解的两分钟时限。两类超时分别提示，用户仍可随时取消。
+
 ## [0.2.0](https://github.com/WMM-702702/QuarterPlan/releases/tag/v0.2.0)
 
 首个公开版本。

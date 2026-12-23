@@ -1,6 +1,8 @@
-## QuarterPlan v0.2.0
+## QuarterPlan v0.2.1
 
-[在线打开](https://wmm-702702.github.io/QuarterPlan/) · [操作指南](https://github.com/WMM-702702/QuarterPlan/blob/v0.2.0/docs/guide.md) · [Python 算例](https://github.com/WMM-702702/QuarterPlan/tree/v0.2.0/notebooks)
+修复慢网络下首次运行过早中断的问题。浏览器先下载计算组件，再单独计时求解。内置案例无需等待组件下载，正在进行的计算可随时取消。
+
+[在线打开](https://wmm-702702.github.io/QuarterPlan/) · [操作指南](https://github.com/WMM-702702/QuarterPlan/blob/v0.2.1/docs/guide.md) · [Python 算例](https://github.com/WMM-702702/QuarterPlan/tree/v0.2.1/notebooks)
 
 **第一次使用**，可以从[还款前的 100 件订单](https://wmm-702702.github.io/QuarterPlan/#practice/cash/1)开始。再到[资金周转](https://wmm-702702.github.io/QuarterPlan/#funding)试试：Q1 要备货，Q4 要还款，Q5 才收回货款，什么时候借、什么时候提前收更划算？
 

@@ -1,10 +1,16 @@
 export const inBrowser = import.meta.env.MODE === "pages";
 export type Origin = "browser" | "example" | "native";
 type Listener = () => void;
-type Task = { resolve: (v: unknown) => void; reject: (e: Error) => void; release: () => void };
+type Task = {
+  resolve: (v: unknown) => void;
+  reject: (e: Error) => void;
+  startSolveTimer: () => void;
+  release: () => void;
+};
 const tasks = new Map<number, Task>();
 const listeners = new Set<Listener>();
 let worker: Worker | undefined;
+let startupTimer: number | undefined;
 let next = 0;
 let loading = false;
 type Progress = { stage: string; policy?: string; done?: number; total?: number };
@@ -26,6 +32,7 @@ export function loadingEngine() {
   return loading;
 }
 function setLoading(value: boolean) {
+  if (!value) window.clearTimeout(startupTimer);
   loading = value;
   update();
 }
@@ -43,6 +50,10 @@ function shutdown(reason: string) {
 function startWorker() {
   const thread = new Worker(new URL("./solver.worker.ts", import.meta.url), { type: "module" });
   setLoading(true);
+  // First use downloads the runtime. Start the solve deadline only after it is ready.
+  startupTimer = window.setTimeout(() => {
+    if (thread === worker && loading) shutdown("计算组件加载超时，请检查网络或改用 Windows 免安装版。");
+  }, 600_000);
   thread.onmessage = ({ data }) => {
     if (worker !== thread) return;
     if (data.stage) {
@@ -51,6 +62,7 @@ function startWorker() {
     }
     if (data.ready) {
       setLoading(false);
+      for (const task of tasks.values()) task.startSolveTimer();
       return;
     }
     if (data.fatal) {
@@ -87,11 +99,16 @@ function localCompute(command: string, input: unknown, signal?: AbortSignal) {
       reject(new DOMException("已取消求解", "AbortError"));
       if (!tasks.size) shutdown("已取消");
     };
-    const timer = window.setTimeout(() => shutdown("计算超时，请减少产品或缩短规划期。"), 120000);
+    let timer: number | undefined;
+    const startSolveTimer = () => {
+      timer ??= window.setTimeout(() => shutdown("计算超时，请减少产品或缩短规划期。"), 120_000);
+    };
+    if (!loading) startSolveTimer();
     signal?.addEventListener("abort", abort, { once: true });
     tasks.set(id, {
       resolve,
       reject,
+      startSolveTimer,
       release: () => {
         window.clearTimeout(timer);
         signal?.removeEventListener("abort", abort);

@@ -136,9 +136,7 @@ function SolveProgress({ cancel }: { cancel: () => void }) {
           </p>
         </>
       ) : (
-        <p>
-          {stage ? "首次加载约 19 MB，计算在本机浏览器内完成。" : "按相同的产能和订单条件比较各方案。"}
-        </p>
+        <p>{stage ? "首次下载约 19 MB，网速较慢时可能需要几分钟。" : "正在本机核算各方案的收支。"}</p>
       )}
       <button type="button" className="btn compact" onClick={cancel}>
         <X size={15} />

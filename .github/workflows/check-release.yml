@@ -1,0 +1,22 @@
+name: Check website release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: '!github.event.release.prerelease'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      # The subsequent workflow_run uses the default branch, not the release tag.
+      - name: Confirm the latest stable release has website assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh api "repos/$REPO/releases/latest" | jq -e --arg tag "$TAG" '
+            .tag_name == $tag and (.assets | map(select(.state == "uploaded").name) |
+            contains(["QuarterPlan-site.zip", "SHA256SUMS.txt"]))'

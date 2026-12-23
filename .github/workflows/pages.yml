@@ -1,7 +1,8 @@
 name: Publish website
 on:
-  release:
-    types: [published]
+  workflow_run:
+    workflows: ["Check website release"]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +11,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
-    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.event == 'release' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
