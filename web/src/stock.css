@@ -1,0 +1,354 @@
+.stock-entry,
+.allowance-line,
+.stock-stepper,
+.stock-ticks,
+.stock-marks,
+.stock-plan-nav {
+  display: flex;
+  align-items: center;
+}
+.stock-entry {
+  gap: 9px;
+  color: #086955;
+  background: #e7f6f0;
+  padding: 13px var(--xx);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.stock-entry span {
+  color: #3d675e;
+  font-size: 13px;
+}
+.stock-entry svg {
+  flex: none;
+}
+.stock-entry svg:last-child {
+  margin-left: auto;
+}
+.stock-entry:hover {
+  background: #d9f1e7;
+}
+.stock-split,
+.stock-explain,
+.stock-kpis,
+.stock-bill {
+  display: grid;
+}
+.stock-split {
+  padding: 8px var(--xx) 22px;
+  grid-template-columns: minmax(340px, 0.85fr) minmax(0, 1.15fr);
+  gap: 28px;
+}
+.allowance-control {
+  min-width: 0;
+}
+.allowance-line {
+  gap: 10px;
+}
+.allowance-line label {
+  font-weight: 640;
+  font-size: 15px;
+}
+.stock-stepper {
+  margin-left: auto;
+  border: 1px solid #dce3ea;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.stock-stepper output {
+  min-width: 74px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 650;
+}
+.stock-stepper button {
+  background: #f6f9fa;
+  border-radius: 0;
+}
+.allowance-control input {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--green);
+  margin: 16px 0 0;
+  cursor: pointer;
+}
+.stock-ticks,
+.stock-plan-nav,
+.stock-marks {
+  justify-content: space-between;
+}
+.stock-ticks,
+.allowance-axis,
+.stock-kpis dt,
+.stock-bill dt,
+.stock-plan-nav span {
+  font-size: 12px;
+  color: var(--dim);
+}
+.stock-ticks {
+  margin-block: 4px 8px;
+}
+.stock-marks {
+  margin-bottom: 15px;
+}
+.stock-marks button {
+  font-size: 13px;
+  min-height: 32px;
+  border-bottom: 2px solid transparent;
+  color: #526578;
+}
+.stock-marks button:is(:hover, [aria-pressed="true"]) {
+  color: var(--green);
+  border-color: currentColor;
+}
+.stock-kpis {
+  grid-template-columns: 0.8fr 1.2fr 1fr;
+  border-top: 1px solid var(--line);
+  margin: 0;
+  gap: 8px;
+  padding-top: 14px;
+}
+.stock-kpis dd,
+.stock-bill dd {
+  margin: 5px 0 0;
+  font-size: 18px;
+  font-weight: 640;
+}
+.stock-kpis div:nth-child(2) dd {
+  color: #03765c;
+}
+.stock-delta {
+  margin-top: 12px;
+  color: #3a566c;
+  line-height: 1.7;
+  font-size: 13px;
+}
+.stock-delta b {
+  color: #087455;
+}
+.stock-delta .link {
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stock-delta > div {
+  font-size: 12px;
+  color: var(--dim);
+}
+.allowance-plot {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+  min-width: 0;
+}
+.allowance-chart {
+  height: 231px;
+  cursor: crosshair;
+}
+.allowance-axis.right {
+  text-align: right;
+}
+.stock-explain {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 18px var(--xx);
+  border-top: 1px solid var(--line);
+  background: #f8fafb;
+}
+.stock-explain h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.stock-explain p {
+  color: #435a70;
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 0;
+}
+.stock-plan-nav {
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 var(--xx) 16px;
+}
+.stock-bill {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  padding: 17px var(--xx);
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.stock-bill dd {
+  font-size: 16px;
+}
+.stock-proof .panel-foot {
+  gap: 14px;
+}
+.stock-proof .link {
+  flex: none;
+}
+@media (max-width: 1060px) {
+  .stock-entry span {
+    display: none;
+  }
+  .stock-split {
+    gap: 18px;
+    grid-template-columns: minmax(321px, 1fr) minmax(0, 1fr);
+  }
+  .allowance-plot {
+    padding-left: 14px;
+  }
+}
+@media (max-width: 810px) {
+  .stock-split {
+    grid-template-columns: 1fr;
+  }
+  .allowance-plot {
+    padding: 16px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: none;
+  }
+  .allowance-chart {
+    height: 214px;
+  }
+  .stock-explain {
+    gap: 15px;
+  }
+  .stock-control .panel-head,
+  .stock-plan .panel-head {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 16px;
+    gap: 10px;
+  }
+  .stock-bill {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stock-plan-nav {
+    padding-bottom: 12px;
+  }
+  .lesson-nav.research-nav {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .lesson-nav.research-nav svg {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .stock-plan table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stock-plan tbody {
+    display: block;
+  }
+  .stock-plan table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 10px var(--xx) 13px;
+    gap: 8px 6px;
+    border-top: 1px solid var(--line);
+  }
+  .research-panel.stock-plan .table-wrap table tr > td {
+    padding: 0;
+    height: auto;
+    text-align: left;
+    position: static;
+    border: none;
+    box-shadow: none;
+  }
+  .stock-plan tbody tr td:first-child {
+    grid-column: 1/-1;
+  }
+  .stock-plan td[data-col]::before {
+    content: attr(data-col);
+    display: block;
+    color: var(--dim);
+    font-size: 11px;
+    font-weight: 400;
+    margin-bottom: 3px;
+  }
+  .stock-explain {
+    grid-template-columns: 1fr;
+  }
+  .stock-entry {
+    padding: 11px var(--xx);
+    font-size: 13px;
+    gap: 7px;
+  }
+  .stock-kpis dd {
+    font-size: 16px;
+  }
+  .stock-bill dd {
+    font-size: 14px;
+  }
+  .stock-bill {
+    gap: 14px 5px;
+  }
+  .stock-proof .panel-head {
+    height: auto;
+    padding-block: 14px;
+  }
+  .stock-proof h2 {
+    white-space: normal;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 470px) {
+  .lesson-nav.research-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px 5px;
+    border: 0;
+  }
+  .lesson-nav.research-nav button {
+    justify-content: center;
+    border-bottom: 2px solid #dfe6ec;
+    padding: 5px 0 8px;
+  }
+  .lesson-nav.research-nav button[aria-pressed="true"] {
+    border-color: var(--green);
+  }
+  .stock-stepper output {
+    min-width: 61px;
+  }
+  .allowance-line {
+    gap: 6px;
+  }
+  .allowance-line img {
+    height: 35px;
+    width: 35px;
+  }
+  .allowance-line label {
+    font-size: 14px;
+  }
+}
+@media (max-width: 369px) {
+  .allowance-line img {
+    display: none;
+  }
+  .stock-stepper output {
+    font-size: 14px;
+  }
+  .stock-kpis dd {
+    font-size: 14px;
+  }
+  .stock-kpis dt,
+  .stock-bill dt {
+    font-size: 11px;
+  }
+  .stock-entry > svg:first-child {
+    display: none;
+  }
+  .stock-entry {
+    font-size: 12px;
+  }
+  .stock-marks button {
+    font-size: 12px;
+    padding: 0 2px;
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "还款前的 100 件订单",
+  "cash": 12000,
+  "reserve": 0,
+  "receivable": 0,
+  "products": [
+    {
+      "name": "轻享手环 Lite",
+      "cost": 100,
+      "hours": 1,
+      "setup": 0,
+      "holding": 0,
+      "stock": 0,
+      "spot_price": 150,
+      "credit_price": 180
+    }
+  ],
+  "periods": [
+    {
+      "capacity": 100,
+      "overhead": 0,
+      "debt": 6000,
+      "demands": [
+        {
+          "spot": 60,
+          "credit": 80
+        }
+      ]
+    }
+  ]
+}

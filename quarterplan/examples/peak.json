@@ -1,0 +1,90 @@
+{
+  "name": "旺季备货挑战",
+  "cash": 67000,
+  "reserve": 5000,
+  "receivable": 2000,
+  "products": [
+    {
+      "name": "轻享手环 Lite",
+      "cost": 100,
+      "hours": 1,
+      "setup": 1300,
+      "holding": 3,
+      "stock": 10,
+      "spot_price": 156,
+      "credit_price": 188
+    },
+    {
+      "name": "旗舰手环 Pro",
+      "cost": 200,
+      "hours": 2,
+      "setup": 3100,
+      "holding": 5,
+      "stock": 0,
+      "spot_price": 320,
+      "credit_price": 375
+    }
+  ],
+  "periods": [
+    {
+      "capacity": 420,
+      "overhead": 8000,
+      "debt": 23000,
+      "demands": [
+        {
+          "spot": 72,
+          "credit": 50
+        },
+        {
+          "spot": 36,
+          "credit": 29
+        }
+      ]
+    },
+    {
+      "capacity": 400,
+      "overhead": 8800,
+      "debt": 5000,
+      "demands": [
+        {
+          "spot": 52,
+          "credit": 34
+        },
+        {
+          "spot": 26,
+          "credit": 31
+        }
+      ]
+    },
+    {
+      "capacity": 340,
+      "overhead": 9000,
+      "debt": 15000,
+      "demands": [
+        {
+          "spot": 230,
+          "credit": 154
+        },
+        {
+          "spot": 89,
+          "credit": 112
+        }
+      ]
+    },
+    {
+      "capacity": 410,
+      "overhead": 9200,
+      "debt": 8000,
+      "demands": [
+        {
+          "spot": 106,
+          "credit": 124
+        },
+        {
+          "spot": 39,
+          "credit": 68
+        }
+      ]
+    }
+  ]
+}

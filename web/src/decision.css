@@ -1,0 +1,204 @@
+.orders {
+  display: grid;
+  flex: 1;
+  align-content: space-evenly;
+  gap: 4px;
+  padding: 12px var(--xx);
+}
+.order {
+  display: grid;
+  grid-template-columns: 64px minmax(20px, 1fr) 80px 100px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-size: 13px;
+  padding: 9px 6px;
+  text-align: right;
+  border-radius: 4px;
+}
+.order[aria-pressed="true"],
+.order:hover {
+  background: #eef8f5;
+}
+.order b {
+  font-weight: 550;
+  text-align: left;
+}
+.split-bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.split-count {
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .order {
+    grid-template-columns: 51px minmax(20px, 1fr) 60px 80px;
+    font-size: 11px;
+    gap: 5px;
+  }
+  .split-count {
+    font-size: 11px;
+  }
+  .single-chart .panel-foot {
+    font-size: 11px;
+  }
+  .single-chart {
+    min-height: 290px;
+  }
+}
+.through,
+.bridge {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  padding: 0 var(--xx) 17px;
+  color: #607185;
+  font-size: 13px;
+}
+.bridge {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-top: 6px;
+  gap: 15px;
+}
+.bridge > div:last-child {
+  border-left: 1px solid #e1e6ea;
+  padding-left: 14px;
+}
+.bridge strong {
+  color: #162331;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.bridge strong.positive {
+  color: #00896d;
+}
+.bridge strong.negative {
+  color: #c44539;
+}
+.checkbox,
+.pair {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.checkbox {
+  font-size: 13px;
+  cursor: pointer;
+  margin: 20px 0;
+}
+.checkbox input {
+  accent-color: #078b6f;
+  width: 16px;
+  height: 16px;
+}
+.checkbox.include-protection {
+  margin: 0 var(--xx) 18px;
+  color: #516277;
+  line-height: 1.65;
+}
+.include-protection input {
+  flex-shrink: 0;
+}
+.checkbox input:focus {
+  box-shadow: none;
+}
+.keep-plan {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--green);
+  background: #f3faf7;
+}
+.keep-plan:has([role="alert"]) {
+  border-color: #c77728;
+  background: #fff8ee;
+}
+.keep-plan .checkbox {
+  margin: 0;
+  line-height: 1.7;
+}
+.keep-plan .checkbox input {
+  flex-shrink: 0;
+}
+.keep-plan p {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.pair svg {
+  color: #83919f;
+}
+@media (max-width: 820px) {
+  .bridge {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bridge > div:last-child {
+    border-left: 0;
+    padding: 0;
+  }
+  .bridge strong {
+    font-size: 17px;
+  }
+  .through {
+    gap: 7px;
+  }
+  .attribution .panel-head {
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+
+.compare-selectors {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.compare-selectors select {
+  min-width: 92px;
+  width: auto;
+  max-width: 130px;
+  height: 33px;
+  font-size: 13px;
+  color: var(--ink);
+  padding: 0 6px;
+  cursor: pointer;
+}
+.product-diffs summary {
+  color: var(--green);
+  cursor: pointer;
+  padding: 0 var(--xx) 16px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.product-diffs[open] .table-wrap {
+  padding-bottom: 10px;
+}
+.product-diffs table {
+  min-width: 770px;
+}
+@media (max-width: 530px) {
+  .compare-selectors {
+    width: 100%;
+    gap: 3px;
+  }
+  .compare-selectors select {
+    font-size: 12px;
+    width: 100%;
+  }
+  .through {
+    gap: 8px;
+  }
+  .product-diffs summary {
+    font-size: 12px;
+  }
+}

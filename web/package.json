@@ -1,0 +1,33 @@
+{
+  "name": "quarterplan-web",
+  "version": "0.2.0-rc.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:pages": "tsc -b && vite build --mode pages --outDir pages",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "format": "prettier --write src tests vite.config.ts index.html offline-worker.js",
+    "format:check": "prettier --check src tests vite.config.ts index.html offline-worker.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "csv-parse": "6.1.0",
+    "lucide-react": "^0.545.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "read-excel-file": "9.3.31",
+    "recharts": "^3.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.16",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.4",
+    "prettier": "3.6.2",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.9"
+  }
+}

@@ -1,0 +1,221 @@
+.shield-row {
+  display: grid;
+  grid-template-columns: minmax(118px, 1fr) minmax(125px, 1fr) minmax(165px, 2fr) auto;
+  align-items: end;
+  gap: 24px;
+  padding: 0 var(--xx) 22px;
+}
+.shield-row label {
+  color: #536578;
+  font-size: 13px;
+  min-width: 0;
+}
+.shield-row select {
+  display: block;
+  color: var(--ink);
+  margin-top: 7px;
+}
+.shield-range input {
+  display: block;
+  margin-top: 7px;
+}
+.shield-range strong {
+  font-size: 16px;
+  float: right;
+  color: #018168;
+}
+.shield-input .panel-head,
+.protection-results .panel-head {
+  min-height: 62px;
+}
+.protect-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0 var(--xx) 23px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.protect-values b {
+  display: block;
+  font-size: 25px;
+  color: var(--ink);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.protect-values b.negative {
+  color: #c24439;
+}
+.protect-values b.positive {
+  color: var(--green);
+}
+.protect-threshold {
+  padding: 20px var(--xx) 22px;
+  border-top: 1px solid var(--line);
+}
+.scale-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--dim);
+}
+.scale-head h3 {
+  font-size: 14px;
+  color: #314153;
+  margin: 0;
+}
+.threshold-row {
+  display: grid;
+  grid-template-columns: 105px minmax(30px, 1fr) 116px;
+  gap: 20px;
+  align-items: center;
+  margin: 19px 0;
+  font-size: 13px;
+}
+.threshold-row strong {
+  text-align: right;
+}
+.risk-track {
+  height: 10px;
+  border-radius: 3px;
+  background: #77cbb0;
+  position: relative;
+}
+.risk-track > span {
+  display: block;
+  height: 100%;
+  background: #f9d19c;
+  border-radius: 3px 0 0 3px;
+}
+.risk-track b,
+.risk-track i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.risk-track b {
+  height: 15px;
+  width: 15px;
+  background: #fff;
+  border: 3px solid #087d65;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #0f352a24;
+}
+.risk-track i {
+  height: 23px;
+  border-left: 1.5px dashed #495d69;
+}
+.protect-legend,
+.protect-legend > span,
+.protect-decisions .muted {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.protect-legend {
+  gap: 20px;
+  justify-content: center;
+  color: var(--dim);
+  font-size: 12px;
+}
+.protect-legend i {
+  width: 8px;
+  height: 8px;
+  background: #f9d19c;
+  border-radius: 2px;
+}
+.protect-legend span + span i {
+  background: #77cbb0;
+}
+.proof {
+  padding: 16px var(--xx);
+}
+.proof summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 590;
+}
+.proof summary svg:last-child {
+  margin-left: auto;
+}
+.proof[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.proof p {
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+@media (max-width: 1120px) {
+  .shield-row {
+    gap: 14px;
+  }
+}
+@media (max-width: 810px) {
+  .shield-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+  }
+  .shield-row .btn {
+    justify-self: end;
+  }
+  .protect-values b {
+    font-size: 19px;
+  }
+  .threshold-row {
+    grid-template-columns: 96px 1fr 88px;
+    gap: 13px;
+  }
+}
+@media (max-width: 550px) {
+  .shield-input .panel-head,
+  .protection-results .panel-head,
+  .initial-protection .panel-head {
+    padding: 13px var(--xx);
+    gap: 7px;
+  }
+  .shield-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .shield-range,
+  .shield-row .btn {
+    grid-column: span 2;
+  }
+  .shield-row .btn {
+    justify-self: stretch;
+  }
+  .shield-row input[type="range"] {
+    height: 24px;
+  }
+  .protect-values {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 6px var(--xx) 16px;
+  }
+  .protect-values > div:last-child {
+    grid-column: span 2;
+  }
+  .protect-values b {
+    font-size: 18px;
+  }
+  .threshold-row {
+    grid-template-columns: 76px minmax(0, 1fr) 51px;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .threshold-row strong {
+    font-size: 11px;
+  }
+  .scale-head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .proof summary {
+    font-size: 13px;
+  }
+  .protect-decisions .panel-head {
+    padding: 13px var(--xx);
+  }
+}

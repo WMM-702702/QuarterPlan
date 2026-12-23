@@ -1,0 +1,13 @@
+*
+!requirements.txt
+!quarterplan/
+!experiments/
+!web/
+!LICENSE
+**/__pycache__/
+web/dist/
+web/pages/
+web/node_modules/
+web/*.tsbuildinfo
+**/*.lic
+**/.env*

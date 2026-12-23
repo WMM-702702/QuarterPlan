@@ -1,0 +1,28 @@
+name: 提交一道案例或报告计算差异
+description: 给出可公开的数字，让其他人能独立核对结果。
+title: "[案例] "
+body:
+  - type: markdown
+    attributes:
+      value: 只填有权分享的自拟或匿名数字。请勿上传账号、真实队伍材料、未公开赛题或其他参赛者信息。
+  - type: textarea
+    id: context
+    attributes:
+      label: 决策前有哪些已知条件？
+      placeholder: 期初现金、库存、成本、可用工时、预计订单与回款时间。
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: 选择了哪个策略或做了什么决定？
+      placeholder: 具体季度、生产量、接单上限、实际获单变化。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 手算答案和网页结果分别是什么？
+      placeholder: 第一笔出现不同的收付款或具体公式。
+    validations:
+      required: true

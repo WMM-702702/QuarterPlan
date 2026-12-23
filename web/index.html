@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#087f68" />
+    <meta
+      name="description"
+      content="QuarterPlan 多季度产销与资金规划工作台，比较生产、回款与产能决策。"
+    />
+    <link rel="icon" href="/mark.svg" />
+    <title>经营总览 · QuarterPlan</title>
+  </head>
+  <body>
+    <div id="root">
+      <noscript>请启用浏览器的 JavaScript 后重新打开 QuarterPlan。</noscript>
+      <section
+        id="local-file"
+        hidden
+        style="
+          max-width: 34rem;
+          margin: 12vh auto;
+          padding: 1.5rem;
+          font: 16px/1.75 system-ui;
+          color: #17384a;
+        "
+      >
+        <h1 style="color: #087f68">QuarterPlan</h1>
+        <p>这个文件需要通过网页地址打开，直接双击不能运行计算程序。</p>
+        <p>
+          使用 Windows 练习包？请先解压全部文件，双击最外层的 <strong>Start QuarterPlan.cmd</strong>。
+        </p>
+        <p>
+          使用浏览器版压缩包？请在装有 Python 3.12 的电脑上完整解压，在解压目录运行
+          <code>python preview.py</code>，再访问 <a href="http://127.0.0.1:8767/">本机工作台</a>。
+        </p>
+      </section>
+    </div>
+    <script>
+      if (location.protocol === "file:") document.getElementById("local-file").hidden = false;
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
