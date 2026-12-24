@@ -23,19 +23,25 @@ The project builds on the Excel worksheets used by a team that won the **Nationa
 
 [Open the web app](https://wmm-702702.github.io/QuarterPlan/) or extract the Windows archive and run `Start QuarterPlan.cmd`. The advertising model runs directly in the browser. The first custom solve for the multi-quarter factory downloads about 19 MB of solver components. Plans stay on your device.
 
-## Advertising and production
+## Worked examples
 
-In the Q2 exercise, raising the ad budget for the lightweight band from CNY 2,000 to 3,000 increases potential orders from 31 to 34. With only 32 units on hand, the extra sale earns CNY 445 and saves CNY 90 in holding costs. That leaves a **CNY 465 loss** on the extra advertising. With 34 units already in stock, the same decision **adds CNY 605**.
+These five examples can be reproduced in the web app. The first two use the same quarterly demand data to examine advertising returns for one product and then allocate spending and production across four products. The remaining examples cover inventory planning, order allocation and financing in separate exercises.
+
+### 1. Inventory and advertising returns
+
+In Q2, both rivals split their budgets evenly across four products. Raising the ad budget for the lightweight band from CNY 2,000 to 3,000 increases potential orders from 31 to 34. With only 32 units on hand, the extra sale earns CNY 445 and saves CNY 90 in holding costs. That leaves a **CNY 465 loss** on the extra advertising. With 34 units already in stock, the same decision **adds CNY 605**.
 
 [![Ad spend, production and the break-even sales threshold](docs/assets/market-plan.webp)](https://wmm-702702.github.io/QuarterPlan/#market)
 
-What if neither rival's plan is known? Each has 455 ways to spend twelve advertising units on four products. The model starts with three pairs of rival plans, repeatedly finds a worst response and adds it to the next production problem. After nine rounds, just eleven pairs bound the best possible guaranteed contribution at **CNY 46,338**. The recommended plan achieves that floor across all **207,025 pairs**, compared with CNY 41,787 for equal spending with optimized production.
+### 2. Advertising and production under competition
+
+Demand is the same as in the first example, but the factory must commit to a plan before either rival reveals its advertising choices. Each rival has 455 ways to spend twelve advertising units on four products. The model starts with three pairs of rival plans, repeatedly finds a worst response and adds it to the next production problem. After nine rounds, just eleven pairs bound the best possible guaranteed contribution at **CNY 46,338**. The recommended plan achieves that floor across all **207,025 pairs**, compared with CNY 41,787 for equal spending with optimized production.
 
 [![Worst rival allocations and the upper and lower bounds by round](docs/assets/market-rivals.webp)](https://wmm-702702.github.io/QuarterPlan/#market/rivals)
 
-Demand comes from the [public training template](http://www.xcbds.com/cyds/article/detail_view?id=586). Costs, rival supply limits and order allocation are modeling assumptions. [Compare five strategies](https://wmm-702702.github.io/QuarterPlan/#market/compare) · [Python model](experiments/defense.py) · [Derivation and replication (Chinese)](docs/market.md)
+Demand for both examples comes from the [public training template](http://www.xcbds.com/cyds/article/detail_view?id=586). Costs, rival supply limits and order allocation are modeling assumptions. [Compare five strategies](https://wmm-702702.github.io/QuarterPlan/#market/compare) · [Python model](experiments/defense.py) · [Derivation and replication (Chinese)](docs/market.md)
 
-## Production across six quarters
+### 3. Inventory and setup costs across six quarters
 
 The factory model weighs setup costs against storage costs and checks cash after each payment. Planning three quarters ahead and executing only the first raises profit from CNY 300,088 to **CNY 321,182** on the example factory. Only CNY 1 remains after the second quarter's production payment. Delaying 137 units of the Air band by one quarter would trigger another setup fee and leave a CNY 3,214 shortfall.
 
@@ -43,13 +49,13 @@ The factory model weighs setup costs against storage costs and checks cash after
 
 [Open the factory](https://wmm-702702.github.io/QuarterPlan/) · [View the product tour](docs/assets/tour.webp) · [Replay quarterly decisions](https://wmm-702702.github.io/QuarterPlan/#review)
 
-## Cash or credit?
+### 4. Cash and credit orders before a loan payment
 
 Selling on credit earns CNY 30 more per unit, but payment arrives next quarter. The factory needs CNY 4,000 before the debt falls due. At CNY 150 per cash order, **27 of 100 units** must be sold for cash. The remaining 73 can be sold on credit.
 
 [![Cash shortfall and profit at different cash order volumes](docs/repayment.webp)](https://wmm-702702.github.io/QuarterPlan/#practice/cash/1)
 
-## Financing
+### 5. Borrowing and early collection costs
 
 The financing exercise compares four ways to cover a shortfall against a six-quarter ledger. Borrowing CNY 40,000 leaves a CNY 19,000 gap after interest. Collecting CNY 20,000 of invoices early as well covers the gap and saves **CNY 1,120** in fees versus early collection alone.
 
