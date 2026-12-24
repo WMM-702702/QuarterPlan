@@ -8,9 +8,9 @@
 
 [简体中文](README.md) · **English**
 
-QuarterPlan is an open-source planning tool for the Xuechuang Cup entrepreneurship simulation. Allocate advertising and production across four products, compare cash and credit orders, and check whether the factory can make each payment on time. You can also import an Excel plan and compare its cash flows with the model's recommendations.
+QuarterPlan is an open-source planning tool for the Xuechuang Cup entrepreneurship simulation. It covers advertising, production scheduling, order allocation and cash flow. Plans can be tested in the browser, imported from Excel and reviewed quarter by quarter.
 
-QuarterPlan grew out of the Excel worksheets we used to plan advertising and inventory when we won the **National Special Prize in the 2025 Xuechuang Cup entrepreneurship simulation**. The open-source models were developed after the competition.
+The project builds on the Excel worksheets used by a team that won the **National Special Prize in the 2025 Xuechuang Cup entrepreneurship simulation**. The original worksheets estimated advertising spend and inventory needs. The open-source version adds rival bidding scenarios, multi-quarter production planning and cash-flow optimization.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/cover.webp">

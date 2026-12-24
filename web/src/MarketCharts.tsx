@@ -537,7 +537,7 @@ export function RivalView({
         {defense ? (
           <>
             <p className="mk-note">
-              先防住三种常见投法，再找能让我们赚得更少的对手。每轮加入这个反例，直到两条线相遇。
+              先按三种常见投法排产，再逐轮加入让当前方案收益最低的投法。上下限相等时，保底收益达到最优。
             </p>
             <div className="mk-key">
               <span>可达到的上限</span>
