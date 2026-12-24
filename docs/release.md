@@ -1,10 +1,12 @@
-## QuarterPlan v0.2.1
+## QuarterPlan v0.3.0
 
-修复慢网络下首次运行过早中断的问题。浏览器先下载计算组件，再单独计时求解。内置案例无需等待组件下载，正在进行的计算可随时取消。
+新增[广告与排产](https://wmm-702702.github.io/QuarterPlan/#market)。四款手环各投多少广告、做多少件，才能在两队分别出价时保住尽可能多的收益？
 
-[在线打开](https://wmm-702702.github.io/QuarterPlan/) · [操作指南](https://github.com/WMM-702702/QuarterPlan/blob/v0.2.1/docs/guide.md) · [Python 算例](https://github.com/WMM-702702/QuarterPlan/tree/v0.2.1/notebooks)
+[看对手的投法](https://wmm-702702.github.io/QuarterPlan/#market/rivals) · [比较五种方案](https://wmm-702702.github.io/QuarterPlan/#market/compare) · [算法与复现](https://github.com/WMM-702702/QuarterPlan/blob/v0.3.0/docs/market.md) · [使用指南](https://github.com/WMM-702702/QuarterPlan/blob/v0.3.0/docs/guide.md)
 
-**第一次使用**，可以从[还款前的 100 件订单](https://wmm-702702.github.io/QuarterPlan/#practice/cash/1)开始。再到[资金周转](https://wmm-702702.github.io/QuarterPlan/#funding)试试：Q1 要备货，Q4 要还款，Q5 才收回货款，什么时候借、什么时候提前收更划算？
+第二季度训练样例中，三队各有 12,000 元广告预算。我方只投 5,000 元，做 168 件。经过 9 轮求解，方案在 207,025 种对手投法下的最低净贡献为 **46,338 元**，与理论上限一致。市场需求取自公开训练模板，广告响应和分单是赛后建立的模型。
+
+网页可改广告、产量和对手供货上限，查看多投 1,000 元需要多卖多少件才能回本。支持六季连续结算、撤回和导出决策记录。标准样例由 Python 预先求解，浏览器可独立重算。
 
 ### 下载哪个文件？
 

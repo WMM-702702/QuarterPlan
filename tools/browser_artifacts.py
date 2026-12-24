@@ -122,3 +122,63 @@ def inspect_one_yuan(page, click):
     assert [(int(r["quarter"]), int(r["sku"])) for r in rows] == [
         (q, p) for q in range(1, 9) for p in range(1, 4)
     ]
+
+
+def inspect_market(page, click):
+    """Exercise the same ad game in the packaged and static apps."""
+    initial = page.viewport_size
+    click("广告与排产")
+    expect(page.locator(".mk-stats")).to_contain_text("¥46,338")
+    expect(page.locator(".mk-ref")).to_contain_text("−¥465")
+    canvas = page.locator(".mk-plot canvas")
+
+    def check_plot():
+        expect(canvas).to_be_visible()
+        assert (
+            canvas.evaluate("""e=>{
+          const data=e.getContext('2d').getImageData(0,0,e.width,e.height).data;
+          return new Set(new Uint32Array(data.buffer)).size;
+        }""")
+            > 10
+        )
+
+    check_plot()
+    canvas.press("ArrowRight")
+    expect(page.get_by_label("轻薄款广告千元")).to_have_value("3")
+    click("恢复推荐")
+    page.get_by_role("link", name="对手拆解", exact=True).click()
+    expect(page.locator(".mk-pairs")).to_contain_text("甲队")
+    check_plot()
+    canvas.click(position={"x": 10, "y": 10})
+    click("定位最坏组合")
+    expect(page.locator(".mk-readout")).to_contain_text("¥46,338")
+    page.get_by_role("link", name="方案对照", exact=True).click()
+    expect(page.locator(".mk-compare")).to_contain_text("44,483")
+    page.get_by_label("当前方案", exact=True).select_option("safe")
+    expect(page.locator(".mk-stats")).to_contain_text("¥44,483")
+    page.get_by_role("link", name="本季决策", exact=True).click()
+    click("复算保底")
+    expect(page.locator(".mk-progress")).to_contain_text("最优保底为 ¥46,338", timeout=45000)
+    click("结算并进入第 3 季")
+    expect(page.locator(".mk-history")).to_contain_text("转入 6 件库存")
+    with page.expect_download() as saved:
+        click("导出决策记录")
+    with saved.value.path().open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 8
+    assert sum(int(r["本季净贡献(元)"]) for r in rows[:4]) == 49142
+    assert [r["期末库存"] for r in rows[:4]] == [r["期初库存"] for r in rows[4:]]
+    click("撤回上季")
+    click("市场参数")
+    page.get_by_label("甲队康护款供货上限").fill("60")
+    page.get_by_label("乙队康护款供货上限").fill("72")
+    click("重新计算")
+    click("求保底方案")
+    expect(page.locator(".mk-progress")).to_contain_text("最优保底为 ¥42,786", timeout=60000)
+    page.set_viewport_size({"width": 375, "height": 815})
+    for label in ["对手拆解", "方案对照", "本季决策"]:
+        page.get_by_role("link", name=label, exact=True).click()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.set_viewport_size(initial)
+    click("返回经营总览")
+    expect(page.locator(".value").first).to_have_text("¥321,182")

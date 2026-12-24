@@ -20,6 +20,7 @@ import {
   Landmark,
   LayoutDashboard,
   LoaderCircle,
+  Megaphone,
   Menu,
   PanelLeft,
   Play,
@@ -60,17 +61,20 @@ import { Repair } from "./Decision";
 import { Production, Cash, Comparison, Stress, ReplayCheck } from "./Analysis";
 import { About, Experiment, Model } from "./Evidence";
 import { Parameters, Detail, Manual } from "./Editors";
+import { Market } from "./MarketDesk";
 import { Pick, Popover } from "./ui";
 import "@fontsource-variable/inter/index.css";
 import "./style.css";
 import "./layout.css";
 import "./decision.css";
+import "./market.css";
 
 const sections: [string, [Page, string, LucideIcon][]][] = [
   [
     "经营工作台",
     [
       ["overview", "经营总览", LayoutDashboard],
+      ["market", "广告与排产", Megaphone],
       ["production", "生产计划", Factory],
       ["cash", "资金流水", Wallet],
       ["compare", "方案对比", ArrowLeftRight],
@@ -376,8 +380,9 @@ function App() {
   };
   const s = plan.scenario;
   const risk = run.periods.find((r) => r.gap > 0);
-  const practice = page === "practice" || page === "funding";
+  const practice = page === "practice" || page === "funding" || page === "market";
   const pages: Record<Page, React.ReactNode> = {
+    market: <Market />,
     funding: <Funding progress={(cancel) => <SolveProgress cancel={cancel} />} />,
     practice: (
       <Practice
@@ -450,15 +455,17 @@ function App() {
           <div className="engine">
             <i className={busy ? "working" : ""} />
             <span>
-              {waiting
-                ? "加载计算组件"
-                : busy
-                  ? "正在求解"
-                  : origin === "example"
-                    ? "案例预览"
-                    : origin === "browser"
-                      ? "本机已求解"
-                      : "HiGHS 就绪"}
+              {page === "market"
+                ? "本地计算"
+                : waiting
+                  ? "加载计算组件"
+                  : busy
+                    ? "正在求解"
+                    : origin === "example"
+                      ? "案例预览"
+                      : origin === "browser"
+                        ? "本机已求解"
+                        : "HiGHS 就绪"}
             </span>
             <em title={"QuarterPlan v" + version}>v{version.replace("-rc.", " RC")}</em>
           </div>
@@ -524,12 +531,18 @@ function App() {
           )}
           <span className="spacer" />
           {page === "overview" && (
+            <button className="practice-entry market-entry" onClick={() => navigate("market")}>
+              <Megaphone size={17} />
+              广告与排产
+            </button>
+          )}
+          {page === "overview" && (
             <button className="practice-entry" onClick={() => navigate("practice")}>
               <GraduationCap size={17} />
               做一道题
             </button>
           )}
-          {inBrowser && (
+          {inBrowser && page !== "market" && (
             <span className="origin-status" role="status">
               {waiting
                 ? "首次加载 · 19 MB"

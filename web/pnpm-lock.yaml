@@ -29,6 +29,9 @@ importers:
       recharts:
         specifier: ^3.3.0
         version: 3.11.3(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)
+      yalps:
+        specifier: 0.6.4
+        version: 0.6.4
     devDependencies:
       '@types/react':
         specifier: ^19.1.16
@@ -651,6 +654,9 @@ packages:
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
+  heap@0.2.7:
+    resolution: {integrity: sha512-2bsegYkkHO+h/9MGbn6KWcE45cHZgPANo5LXF7EvWdT0yT2EguSVO1nDgU5c8+ZOPwp2vMNa7YFsJhVcDR9Sdg==}
+
   immer@11.2.16:
     resolution: {integrity: sha512-6bHcAbK1Wi2iAzaFWu7BYJc0h8GZPRjl30oMsdsWMJEdgi/2T3FdNz+q2I+yXRvz6JXG9a1eTCMkdLUYXimp+w==}
 
@@ -861,6 +867,9 @@ packages:
 
   yallist@3.1.1:
     resolution: {integrity: sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==}
+
+  yalps@0.6.4:
+    resolution: {integrity: sha512-PfOgB86E32G89K4IPiKZDCd9is2tQCSV89/t5HWdbAzbVPAL8vJ8es6Z1Ox6oN8d1k2mM/dqIQJDoaooFxIc+w==}
 
 snapshots:
 
@@ -1351,6 +1360,8 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
+  heap@0.2.7: {}
+
   immer@11.2.16: {}
 
   internmap@2.0.3: {}
@@ -1537,3 +1548,7 @@ snapshots:
   worker-f@0.1.27: {}
 
   yallist@3.1.1: {}
+
+  yalps@0.6.4:
+    dependencies:
+      heap: 0.2.7

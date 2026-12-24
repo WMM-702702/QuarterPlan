@@ -15,6 +15,7 @@ if __package__:
     from .browser_artifacts import (
         inspect_early_split,
         inspect_forecast,
+        inspect_market,
         inspect_one_yuan,
         inspect_payments,
         inspect_replanning,
@@ -24,6 +25,7 @@ else:
     from browser_artifacts import (
         inspect_early_split,
         inspect_forecast,
+        inspect_market,
         inspect_one_yuan,
         inspect_payments,
         inspect_replanning,
@@ -105,6 +107,7 @@ def check(url, executable=None):
         expect(page.locator(".trend path.recharts-area-curve")).to_have_count(2)
         expect(page.locator(".trend svg.recharts-surface")).to_be_visible()
         expect(page.locator(".bottleneck")).to_contain_text("Q2 生产付款后余额 ¥1")
+        inspect_market(page, click)
         inspect_forecast(page, click)
 
         page.locator(".stock-entry").click()

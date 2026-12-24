@@ -19,6 +19,12 @@ QuarterPlan plans what to make, which orders to accept and when cash will arrive
 
 The author led operating decisions for a team that won the **National Special Prize in the 2025 Xuechuang Cup entrepreneurship simulation**. The team compared alternatives in Excel during the competition. QuarterPlan is a subsequent Python implementation of that approach, using original practice data and the [public wristband training rules](http://www.xcbds.com/cyds/article/detail_view?id=586). It does not reproduce the competition's scoring system.
 
+## Advertising and production under competition
+
+In the [Q2 wristband exercise](https://wmm-702702.github.io/QuarterPlan/#market), one team must commit to a production plan before seeing two rivals' ad allocations. With four products and twelve advertising units per rival, there are 455² = 207,025 pairs. The algorithm starts with three pairs, optimizes against them and repeatedly adds a worst response. After nine rounds the restricted model's upper bound and the plan's verified floor both reach **CNY 46,338**, versus CNY 41,787 for equal ad spending with optimized production.
+
+The exercise uses public demand forecasts and a post-competition model of ad response and order allocation, not the contest scoring engine. [Explore the response surface](https://wmm-702702.github.io/QuarterPlan/#market/rivals) · [Python model](experiments/defense.py) · [Method and replication (Chinese)](docs/market.md)
+
 ## Try it
 
 Open the [six-quarter factory](https://wmm-702702.github.io/QuarterPlan/), or extract the Windows archive and run `Start QuarterPlan.cmd`. The web edition loads about 19 MB of solver components on the first custom solve. Plans are evaluated on your device.

@@ -11,6 +11,7 @@ if __package__:
     from .browser_artifacts import (
         inspect_early_split,
         inspect_forecast,
+        inspect_market,
         inspect_one_yuan,
         inspect_payments,
         inspect_replanning,
@@ -20,6 +21,7 @@ else:
     from browser_artifacts import (
         inspect_early_split,
         inspect_forecast,
+        inspect_market,
         inspect_one_yuan,
         inspect_payments,
         inspect_replanning,
@@ -161,6 +163,8 @@ def check(url, executable=None):
         expect(page.locator(".trend svg.recharts-surface")).to_be_visible()
         assert not any("/runtime/" in u for _, u in requests)
         print(f"Initial view {perf_counter() - start:.2f}s, no WASM download", flush=True)
+        inspect_market(page, click)
+        assert not any("/runtime/" in u for _, u in requests)
         click("决策练习")
         click("提交决定")
         expect(page.locator(".lesson-score")).to_contain_text("¥1,000")

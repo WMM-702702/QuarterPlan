@@ -1,6 +1,6 @@
 {
   "name": "quarterplan-web",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.25.0",
@@ -20,7 +20,8 @@
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "read-excel-file": "9.3.31",
-    "recharts": "^3.3.0"
+    "recharts": "^3.3.0",
+    "yalps": "0.6.4"
   },
   "devDependencies": {
     "@types/react": "^19.1.16",

@@ -92,6 +92,7 @@ export type Results = Record<Exclude<Policy, "manual" | "protected">, Run> & {
 };
 export type Page =
   | "overview"
+  | "market"
   | "production"
   | "cash"
   | "compare"
